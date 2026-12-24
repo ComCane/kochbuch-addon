@@ -1,0 +1,25 @@
+# Mein Kochbuch
+
+## Installieren
+1. In Home Assistant Einstellungen > Apps > App installieren öffnen, im Menü oben rechts „Repositories“ wählen und `https://github.com/ComCane/kochbuch-addon` hinzufügen.
+2. „Mein Kochbuch“ installieren, starten und „In der Seitenleiste anzeigen“ einschalten.
+
+Neue Versionen zeigt Home Assistant unter Einstellungen als Update an.
+
+## Claude-Schlüssel
+Links zu üblichen Rezeptseiten gehen ohne Schlüssel. Für Fotos, freien Text, Instagram und saubere Kategorien braucht es einen API-Schlüssel von https://platform.claude.com. Er kommt in den Reiter „Konfiguration“, danach das Add-on neu starten. Die API wird getrennt vom Claude-Abo abgerechnet.
+
+## Gemeinsame Liste
+Sobald Bring! in Home Assistant eingebunden ist, im Kochbuch unter Einstellungen die Liste auswählen. Danach sendet der Knopf im Bereich „Einkauf“ alle offenen Artikel dorthin. Was mit gleicher Menge schon auf der Liste steht, wird nicht doppelt eingetragen.
+
+## Freundin
+Unter Einstellungen > Personen eine Person mit eigener Anmeldung anlegen, ohne Administratorrechte. Das Kochbuch steht auch bei ihr in der Seitenleiste.
+
+## Instagram und Ähnliches
+Das Kochbuch liest den Text öffentlicher Beiträge. Manche Beiträge gibt Instagram nur nach Anmeldung frei. Dann die Bildunterschrift kopieren oder einen Screenshot als Foto wählen. Das Add-on neu zu bauen („Neu erstellen“) aktualisiert auch das Werkzeug, das die Beiträge liest.
+
+## KptnCook
+Einstellungen > „Aus KptnCook übernehmen“: Mit E-Mail und Passwort des KptnCook-Kontos holt das Kochbuch einmalig alle Favoriten mit Fotos. Die Zugangsdaten werden nicht gespeichert. Ein erneuter Import ergänzt nur neue Favoriten. Der Weg nutzt das offene Paket „kptncook“ und keine offizielle Schnittstelle, er kann also nach Änderungen bei KptnCook ausfallen.
+
+## Sicherung
+Rezepte und Bilder liegen in den Daten des Add-ons und sind in Home-Assistant-Backups enthalten, sofern Add-ons dort mitgesichert werden.
