@@ -1,5 +1,10 @@
 # Änderungen
 
+## 1.4.0
+- Papier und Kreide: Zeichnungen liegen jetzt blass verteilt im Hintergrund
+- „Immer im Haus“ erkennt ähnliche Zutaten, zum Beispiel Meersalz bei Salz. Ausnahmen lassen sich antippen
+- Kategorien und „Immer im Haus“ werden einzeln angetippt statt mit Komma getrennt
+
 ## 1.3.0
 - Zwei handgezeichnete Designs: Papier (hell) und Kreide (dunkel) mit eigenen Zeichnungen
 - Mit „Automatisch“ wechselt das Gerät selbst zwischen Papier und Kreide
