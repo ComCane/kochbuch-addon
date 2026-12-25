@@ -1,5 +1,12 @@
 # Änderungen
 
+## 1.7.0
+- Kochmodus: Schritt für Schritt in großer Schrift, mit passenden Zutaten und Tipps über die Glühbirne
+- Einkaufsliste: Eintrag gedrückt halten, um Menge oder Artikel zu ändern oder Alternativen zu suchen
+- Zurück-Geste schließt das oberste Fenster, statt das Kochbuch zu verlassen
+- Schließen ist jetzt ein X
+- Aus der Woche geöffnete Rezepte zeigen kein „Einplanen“ mehr
+
 ## 1.6.0
 - Oben: Plus für neue Rezepte in eigenem Fenster, Menüsymbol für die Einstellungen
 - Woche und Einkauf: Pfeile um das Datum, darunter bei Bedarf „Zurück zur aktuellen Woche“
