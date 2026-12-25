@@ -694,10 +694,28 @@ TIMERS, RUNG = {}, {}
 TIMER_LOCK = threading.Lock()
 
 
-def notifiers():
-    """Handys mit der Home-Assistant-App, an die sich ein Timer melden kann."""
+def notifiers(user=None):
+    """Handys mit der Home-Assistant-App. Pro Person zählt nur das Handy, das sie gerade benutzt."""
     services = next((d["services"] for d in ha("/services") if d.get("domain") == "notify"), {})
-    return [{"id": k, "name": k.removeprefix("mobile_app_").replace("_", " ").title()} for k in sorted(services) if k.startswith("mobile_app_")]
+    phones = [{"id": k, "name": k.removeprefix("mobile_app_").replace("_", " ").title(), "person": ""} for k in sorted(services) if k.startswith("mobile_app_")]
+    known, me = {p["id"]: p for p in phones}, {"id": "", "name": ""}
+    try:
+        states = {e["entity_id"]: e for e in ha("/states")}
+    except Fail:
+        states = {}
+    for key, e in states.items():
+        if not key.startswith("person."):
+            continue
+        a = e.get("attributes") or {}
+        name = str(a.get("friendly_name") or key[7:].title())
+        own = [t for t in a.get("device_trackers") or [] if "mobile_app_" + t.split(".")[-1] in known]
+        own.sort(key=lambda t: (t == a.get("source"), (states.get(t) or {}).get("last_updated") or ""))
+        phone = "mobile_app_" + own[-1].split(".")[-1] if own else ""
+        if phone:
+            known[phone]["person"] = name
+        if user and a.get("user_id") == user:
+            me = {"id": phone, "name": name}
+    return {"phones": phones, "me": me}
 
 
 def ring(key, target, title, message):
@@ -839,7 +857,7 @@ class Handler(BaseHTTPRequestHandler):
             q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
             return self.reply(changes(int(q.get("since", ["0"])[0])))
         if path == "api/notifiers":
-            return self.reply(notifiers())
+            return self.reply(notifiers(self.headers.get("X-Remote-User-Id")))
         if path == "api/lists":
             return self.reply(todo_lists())
         if path == "api/enrich":

@@ -1,5 +1,11 @@
 # Änderungen
 
+## 1.8.1
+- Timer: Auswahl „benachrichtigen“ direkt an jedem Timer, mit den Namen der Personen aus Home Assistant
+- Einstellungen: Handys für den Timer benennen oder ausblenden
+- Kein blaues Rechteck mehr beim Antippen, gelöschte Gerichte verschwinden sofort aus der Woche
+- Der Text im Kochmodus läuft nicht mehr in den Fortschrittsbalken
+
 ## 1.8.0
 - Kochtimer: Zeiten im Rezeptschritt werden erkannt und starten mit einem Tipp, auch mehrere gleichzeitig
 - Timer-Meldung auf Wunsch über die Home-Assistant-App, auch bei gesperrtem Bildschirm

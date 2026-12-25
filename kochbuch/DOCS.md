@@ -25,7 +25,7 @@ Einstellungen > „Aus KptnCook übernehmen“: Mit E-Mail und Passwort des Kptn
 Über „Jetzt ergänzen“ auf der Rezeptseite schätzt Claude für alle noch nicht eingeordneten Rezepte die Nährwerte und vergibt Kategorien. Dafür braucht es den Claude-Schlüssel. Neue Rezepte werden beim Eintragen automatisch eingeordnet. Die Werte sind Schätzungen und nicht für medizinische Zwecke gedacht.
 
 ## Kochtimer
-Im Kochmodus erscheint unter dem Schritt ein Knopf für jede erkannte Zeit. Bei „8 bis 10 Minuten“ klingelt es nach 8 Minuten. Beim ersten Start fragt das Kochbuch, auf welchem Handy sich der Timer melden soll. Ändern lässt sich das in den Einstellungen unter „Timer-Meldung“. Dafür muss die Home-Assistant-App auf dem Handy angemeldet sein und Mitteilungen senden dürfen. Startet das Add-on neu, während ein Timer läuft, entfällt die Meldung aufs Handy.
+Im Kochmodus erscheint unter dem Schritt ein Knopf für jede erkannte Zeit. Bei „8 bis 10 Minuten“ klingelt es nach 8 Minuten. An jedem laufenden Timer steht, wessen Handy benachrichtigt wird. Vorausgewählt ist das Handy der angemeldeten Person, danach die letzte Auswahl auf diesem Gerät. Die Namen kommen aus den Personen in Home Assistant. In den Einstellungen unter „Handys für den Timer“ lassen sie sich ändern. Dafür muss die Home-Assistant-App auf dem Handy angemeldet sein und Mitteilungen senden dürfen. Startet das Add-on neu, während ein Timer läuft, entfällt die Meldung aufs Handy.
 
 ## Sicherung
 Rezepte und Bilder liegen in den Daten des Add-ons und sind in Home-Assistant-Backups enthalten, sofern Add-ons dort mitgesichert werden.
