@@ -21,5 +21,8 @@ Das Kochbuch liest den Text öffentlicher Beiträge. Manche Beiträge gibt Insta
 ## KptnCook
 Einstellungen > „Aus KptnCook übernehmen“: Mit E-Mail und Passwort des KptnCook-Kontos holt das Kochbuch einmalig alle Favoriten mit Fotos. Die Zugangsdaten werden nicht gespeichert. Ein erneuter Import ergänzt nur neue Favoriten. Der Weg nutzt das offene Paket „kptncook“ und keine offizielle Schnittstelle, er kann also nach Änderungen bei KptnCook ausfallen.
 
+## Nährwerte und Kategorien
+Über „Jetzt ergänzen“ auf der Rezeptseite schätzt Claude für alle noch nicht eingeordneten Rezepte die Nährwerte und vergibt Kategorien. Dafür braucht es den Claude-Schlüssel. Neue Rezepte werden beim Eintragen automatisch eingeordnet. Die Werte sind Schätzungen und nicht für medizinische Zwecke gedacht.
+
 ## Sicherung
 Rezepte und Bilder liegen in den Daten des Add-ons und sind in Home-Assistant-Backups enthalten, sofern Add-ons dort mitgesichert werden.

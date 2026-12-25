@@ -1,5 +1,13 @@
 # Änderungen
 
+## 1.5.0
+- Nährwerte pro Portion: Kalorien, Protein, Carbs und Fett
+- Hauptgericht, Low Carb und High Protein ergeben sich aus den Nährwerten
+- Neue Kategorien wie Reisgericht, Kartoffelgericht, Geflügel, Fisch, Vegetarisch
+- Vorhandene Rezepte per Knopf neu einordnen lassen
+- Mehrere Kategorien gleichzeitig filtern, auch beim Planen der Woche
+- Leere Abende füllen nimmt nur noch Hauptgerichte
+
 ## 1.4.0
 - Papier und Kreide: Zeichnungen liegen jetzt blass verteilt im Hintergrund
 - „Immer im Haus“ erkennt ähnliche Zutaten, zum Beispiel Meersalz bei Salz. Ausnahmen lassen sich antippen

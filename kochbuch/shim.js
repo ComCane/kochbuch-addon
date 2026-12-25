@@ -61,6 +61,7 @@
   window.KB = {
     import: (body, signal) => post("api/import", body, signal),
     kptncook: (body) => (body ? post("api/kptncook", body) : call("api/kptncook")),
+    enrich: (body) => (body ? post("api/enrich", body) : call("api/enrich")),
     lists: () => call("api/lists"),
     send: (list, items) => post("api/send", { list, items }),
   };
