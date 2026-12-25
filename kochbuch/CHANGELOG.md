@@ -1,5 +1,11 @@
 # Änderungen
 
+## 1.8.0
+- Kochtimer: Zeiten im Rezeptschritt werden erkannt und starten mit einem Tipp, auch mehrere gleichzeitig
+- Timer-Meldung auf Wunsch über die Home-Assistant-App, auch bei gesperrtem Bildschirm
+- Woche: X nimmt ein Gericht aus dem Plan, mit „Rückgängig“
+- Woche: Gericht gedrückt halten und auf einen anderen Tag ziehen, über die Pfeile auch in eine andere Woche
+
 ## 1.7.0
 - Kochmodus: Schritt für Schritt in großer Schrift, mit passenden Zutaten und Tipps über die Glühbirne
 - Einkaufsliste: Eintrag gedrückt halten, um Menge oder Artikel zu ändern oder Alternativen zu suchen

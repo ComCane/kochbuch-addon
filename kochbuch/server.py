@@ -687,7 +687,56 @@ def ha(path, body=None):
             return json.load(r)
     except (OSError, ValueError) as e:
         print("Home Assistant meldet bei", path, e)
-        raise Fail("Home Assistant hat die Anfrage nicht angenommen. Prüf, ob die Liste dort funktioniert.", 502)
+        raise Fail("Home Assistant hat die Anfrage nicht angenommen. Prüf dort die Liste oder das Gerät.", 502)
+
+
+TIMERS, RUNG = {}, {}
+TIMER_LOCK = threading.Lock()
+
+
+def notifiers():
+    """Handys mit der Home-Assistant-App, an die sich ein Timer melden kann."""
+    services = next((d["services"] for d in ha("/services") if d.get("domain") == "notify"), {})
+    return [{"id": k, "name": k.removeprefix("mobile_app_").replace("_", " ").title()} for k in sorted(services) if k.startswith("mobile_app_")]
+
+
+def ring(key, target, title, message):
+    with TIMER_LOCK:
+        if TIMERS.pop(key, None) is None:
+            return
+        RUNG[key] = target
+        while len(RUNG) > 50:
+            RUNG.pop(next(iter(RUNG)))
+    try:
+        ha("/services/notify/" + target, {"title": title, "message": message, "data": {
+            "tag": "kochbuch-" + key, "ttl": 0, "priority": "high", "importance": "high", "channel": "alarm_stream", "media_stream": "alarm_stream",
+            "vibrationPattern": "200, 500, 200, 500, 200, 500", "notification_icon": "mdi:timer-alert-outline",
+            "push": {"sound": {"name": "default", "critical": 1, "volume": 1.0}}}})
+    except Fail:
+        print("Timer-Meldung ging nicht raus an", target)
+
+
+def timer(body):
+    key, target = str(body.get("id") or ""), str(body.get("target") or "")
+    if not re.fullmatch(r"[\w-]{1,40}", key):
+        raise Fail("Ungültiger Timer")
+    with TIMER_LOCK:
+        old, rung = TIMERS.pop(key, None), RUNG.pop(key, None)
+    if old:
+        old.cancel()
+    if body.get("cancel"):
+        if rung:
+            ha("/services/notify/" + rung, {"message": "clear_notification", "data": {"tag": "kochbuch-" + key}})
+        return {"ok": True}
+    seconds = float(body.get("seconds") or 0)
+    if not re.fullmatch(r"mobile_app_\w+", target) or not 0 < seconds <= 86400:
+        raise Fail("Ungültiger Timer")
+    t = threading.Timer(seconds, ring, (key, target, str(body.get("title") or "Timer")[:100], str(body.get("message") or "Fertig")[:200]))
+    t.daemon = True
+    with TIMER_LOCK:
+        TIMERS[key] = t
+    t.start()
+    return {"ok": True}
 
 
 def todo_lists():
@@ -789,6 +838,8 @@ class Handler(BaseHTTPRequestHandler):
         if path == "api/changes":
             q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
             return self.reply(changes(int(q.get("since", ["0"])[0])))
+        if path == "api/notifiers":
+            return self.reply(notifiers())
         if path == "api/lists":
             return self.reply(todo_lists())
         if path == "api/enrich":
@@ -834,6 +885,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(enrich(body))
         if path == "api/alternatives":
             return self.reply(alternatives(body))
+        if path == "api/timer":
+            return self.reply(timer(body))
         if path == "api/tips":
             return self.reply(cooking_tips(body))
         if path == "api/kptncook":

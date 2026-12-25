@@ -64,6 +64,8 @@
     enrich: (body) => (body ? post("api/enrich", body) : call("api/enrich")),
     alternatives: (body) => post("api/alternatives", body),
     tips: (id) => post("api/tips", { id }),
+    timer: (body) => post("api/timer", body),
+    notifiers: () => call("api/notifiers"),
     lists: () => call("api/lists"),
     send: (list, items) => post("api/send", { list, items }),
   };
