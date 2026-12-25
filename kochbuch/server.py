@@ -666,25 +666,41 @@ def send_items(body):
     detailed = bool(target["features"] & 64)  # Liste kann Beschreibungen, z. B. Bring!
     answer = ha("/services/todo/get_items?return_response", {"entity_id": target["id"], "status": ["needs_action"]})
     current = answer.get("service_response", {}).get(target["id"], {}).get("items", [])
-    same = lambda n, d: (n.strip().lower(), d.strip().lower())
-    there = {same(i.get("summary") or "", (i.get("description") or "") if detailed else "") for i in current}
-    ok, new, error = [], 0, ""
+    norm = lambda n: re.sub(r"(?<=.{4})n$", "", re.sub(r"\s+", " ", str(n or "")).strip().lower())
+    there = [{"uid": i.get("uid"), "name": norm(i.get("summary")), "amount": norm(i.get("description")) if detailed else ""} for i in current]
+    can_update = bool(target["features"] & 4)
+    ok, new, changed, error = [], 0, 0, ""
     for item in (body.get("items") or [])[:300]:
         name, amount = str(item.get("name") or "").strip()[:200], str(item.get("amount") or "").strip()[:100]
+        before = item.get("before")  # Menge, mit der das Kochbuch diesen Artikel zuletzt gesendet hat
         if not detailed:
+            before = None if before is None else f"{before} {name}".strip()
             name, amount = f"{amount} {name}".strip(), ""
         if not name:
             continue
-        if same(name, amount) not in there:
-            try:
+        alike = [t for t in there if t["name"] == norm(name)]
+        if any(t["amount"] == norm(amount) for t in alike) or (detailed and alike and not amount):
+            ok.append(item.get("key"))
+            continue
+        # Eigener Eintrag mit alter Menge oder ein Eintrag ganz ohne Menge: anpassen statt doppelt eintragen
+        if detailed:
+            old = next((t for t in alike if before is not None and t["amount"] == norm(before)), None) or next((t for t in alike if not t["amount"]), None)
+        else:
+            old = next((t for t in there if before is not None and t["name"] == norm(before)), None)
+        try:
+            if old and old["uid"] and can_update:
+                ha("/services/todo/update_item", {"entity_id": target["id"], "item": old["uid"], **({"description": amount} if detailed else {"rename": name})})
+                old.update(name=norm(name), amount=norm(amount))
+                changed += 1
+            else:
                 ha("/services/todo/add_item", {"entity_id": target["id"], "item": name, **({"description": amount} if amount else {})})
-            except Fail as e:
-                error = str(e)
-                break
-            there.add(same(name, amount))
-            new += 1
+                there.append({"uid": None, "name": norm(name), "amount": norm(amount)})
+                new += 1
+        except Fail as e:
+            error = str(e)
+            break
         ok.append(item.get("key"))
-    return {"ok": ok, "new": new, "error": error, "name": target["name"]}
+    return {"ok": ok, "new": new, "changed": changed, "error": error, "name": target["name"]}
 
 
 # ---------- HTTP ----------

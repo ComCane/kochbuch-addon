@@ -1,5 +1,12 @@
 # Änderungen
 
+## 1.6.0
+- Oben: Plus für neue Rezepte in eigenem Fenster, Menüsymbol für die Einstellungen
+- Woche und Einkauf: Pfeile um das Datum, darunter bei Bedarf „Zurück zur aktuellen Woche“
+- Einkauf zeigt, ob und wann die Liste gesendet wurde und ob sich danach etwas geändert hat
+- Geänderte Mengen werden beim erneuten Senden angepasst statt doppelt eingetragen
+- „Hast du vermutlich da“ als Auswahl zum Antippen
+
 ## 1.5.0
 - Nährwerte pro Portion: Kalorien, Protein, Carbs und Fett
 - Hauptgericht, Low Carb und High Protein ergeben sich aus den Nährwerten
