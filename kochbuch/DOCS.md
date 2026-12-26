@@ -10,7 +10,7 @@ Neue Versionen zeigt Home Assistant unter Einstellungen als Update an.
 Links zu üblichen Rezeptseiten gehen ohne Schlüssel. Für Fotos, freien Text, Instagram und saubere Kategorien braucht es einen API-Schlüssel von https://platform.claude.com. Er kommt in den Reiter „Konfiguration“, danach das Add-on neu starten. Die API wird getrennt vom Claude-Abo abgerechnet.
 
 ## Gemeinsame Liste
-Sobald Bring! in Home Assistant eingebunden ist, im Kochbuch unter Einstellungen die Liste auswählen. Danach sendet der Knopf im Bereich „Einkauf“ alle offenen Artikel dorthin. Was mit gleicher Menge schon auf der Liste steht, wird nicht doppelt eingetragen.
+Sobald Bring! in Home Assistant eingebunden ist, im Kochbuch unter Einstellungen > Einkaufsliste die Liste auswählen. Danach sendet der Knopf im Bereich „Einkauf“ alle offenen Artikel dorthin. Was mit gleicher Menge schon auf der Liste steht, wird nicht doppelt eingetragen.
 
 ## Freundin
 Unter Einstellungen > Personen eine Person mit eigener Anmeldung anlegen, ohne Administratorrechte. Das Kochbuch steht auch bei ihr in der Seitenleiste.
@@ -19,13 +19,13 @@ Unter Einstellungen > Personen eine Person mit eigener Anmeldung anlegen, ohne A
 Das Kochbuch liest den Text öffentlicher Beiträge. Manche Beiträge gibt Instagram nur nach Anmeldung frei. Dann die Bildunterschrift kopieren oder einen Screenshot als Foto wählen. Das Add-on neu zu bauen („Neu erstellen“) aktualisiert auch das Werkzeug, das die Beiträge liest.
 
 ## KptnCook
-Einstellungen > „Aus KptnCook übernehmen“: Mit E-Mail und Passwort des KptnCook-Kontos holt das Kochbuch einmalig alle Favoriten mit Fotos. Die Zugangsdaten werden nicht gespeichert. Ein erneuter Import ergänzt nur neue Favoriten. Der Weg nutzt das offene Paket „kptncook“ und keine offizielle Schnittstelle, er kann also nach Änderungen bei KptnCook ausfallen.
+Einstellungen > Import und Sicherung > „Aus KptnCook übernehmen“: Mit E-Mail und Passwort des KptnCook-Kontos holt das Kochbuch einmalig alle Favoriten mit Fotos. Die Zugangsdaten werden nicht gespeichert. Ein erneuter Import ergänzt nur neue Favoriten. Der Weg nutzt das offene Paket „kptncook“ und keine offizielle Schnittstelle, er kann also nach Änderungen bei KptnCook ausfallen.
 
 ## Nährwerte und Kategorien
 Über „Jetzt ergänzen“ auf der Rezeptseite schätzt Claude für alle noch nicht eingeordneten Rezepte die Nährwerte und vergibt Kategorien. Dafür braucht es den Claude-Schlüssel. Neue Rezepte werden beim Eintragen automatisch eingeordnet. Die Werte sind Schätzungen und nicht für medizinische Zwecke gedacht.
 
 ## Kochtimer
-Im Kochmodus erscheint unter dem Schritt ein Knopf für jede erkannte Zeit. Bei „8 bis 10 Minuten“ klingelt es nach 8 Minuten. An jedem laufenden Timer steht, wessen Handy benachrichtigt wird. Vorausgewählt ist das Handy der angemeldeten Person, danach die letzte Auswahl auf diesem Gerät. Die Namen kommen aus den Personen in Home Assistant. In den Einstellungen unter „Handys für den Timer“ lassen sie sich ändern. Dafür muss die Home-Assistant-App auf dem Handy angemeldet sein und Mitteilungen senden dürfen. Startet das Add-on neu, während ein Timer läuft, entfällt die Meldung aufs Handy.
+Im Kochmodus erscheint unter dem Schritt ein Knopf für jede erkannte Zeit. Bei „8 bis 10 Minuten“ klingelt es nach 8 Minuten. An jedem laufenden Timer steht, wessen Handy benachrichtigt wird. Vorausgewählt ist das Handy der angemeldeten Person, danach die letzte Auswahl auf diesem Gerät. Die Namen kommen aus den Personen in Home Assistant. In den Einstellungen unter „Kochtimer“ lassen sie sich ändern. Dafür muss die Home-Assistant-App auf dem Handy angemeldet sein und Mitteilungen senden dürfen. Startet das Add-on neu, während ein Timer läuft, entfällt die Meldung aufs Handy.
 
 ## Sicherung
 Rezepte und Bilder liegen in den Daten des Add-ons und sind in Home-Assistant-Backups enthalten, sofern Add-ons dort mitgesichert werden.

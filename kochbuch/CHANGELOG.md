@@ -1,5 +1,9 @@
 # Änderungen
 
+## 1.8.2
+- Woche: „Gericht planen“ steht nur noch an leeren Tagen, sonst gibt es ein kleines Plus unter dem Datum
+- Einstellungen: sieben kurze Bereiche zum Aufklappen, mit der aktuellen Auswahl daneben
+
 ## 1.8.1
 - Timer: Auswahl „benachrichtigen“ direkt an jedem Timer, mit den Namen der Personen aus Home Assistant
 - Einstellungen: Handys für den Timer benennen oder ausblenden
