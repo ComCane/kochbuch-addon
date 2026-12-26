@@ -1,5 +1,9 @@
 # Änderungen
 
+## 1.10.1
+- Das Kochbuch heißt jetzt überall WhatSoCook: oben im Kochbuch, im App-Store und in der Seitenleiste
+- Der Name steht fest, das Symbol lässt sich weiterhin auswählen
+
 ## 1.10.0
 - Woche: Portionen stehen neben dem Gericht und lassen sich mit Minus und Plus direkt ändern
 - Reste einplanen: Ab 4 Portionen zeigen leere Tage danach, wie viel übrig ist. Ein Tipp legt die Portionen auf den Tag

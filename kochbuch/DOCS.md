@@ -1,8 +1,8 @@
-# Mein Kochbuch
+# WhatSoCook
 
 ## Installieren
 1. In Home Assistant Einstellungen > Apps > App installieren öffnen, im Menü oben rechts „Repositories“ wählen und `https://github.com/ComCane/kochbuch-addon` hinzufügen.
-2. „Mein Kochbuch“ installieren, starten und „In der Seitenleiste anzeigen“ einschalten.
+2. „WhatSoCook“ installieren, starten und „In der Seitenleiste anzeigen“ einschalten.
 
 Neue Versionen zeigt Home Assistant unter Einstellungen als Update an.
 
