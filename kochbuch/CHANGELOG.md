@@ -1,5 +1,8 @@
 # Änderungen
 
+## 1.10.2
+- Neuer Name: WhatsToCook
+
 ## 1.10.1
 - Das Kochbuch heißt jetzt überall WhatSoCook: oben im Kochbuch, im App-Store und in der Seitenleiste
 - Der Name steht fest, das Symbol lässt sich weiterhin auswählen

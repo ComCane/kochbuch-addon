@@ -1,4 +1,4 @@
-"""WhatSoCook: kleiner Server für das Home-Assistant-Add-on.
+"""WhatsToCook: kleiner Server für das Home-Assistant-Add-on.
 
 Speichert alles unter /data (SQLite und Bilder) und ist nur über den
 Ingress von Home Assistant erreichbar, der die Anmeldung übernimmt.
@@ -919,5 +919,5 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    print("WhatSoCook läuft.", "Claude-Schlüssel ist hinterlegt." if option("claude_api_key") else "Kein Claude-Schlüssel hinterlegt: Fotos, freier Text und Instagram gehen noch nicht.")
+    print("WhatsToCook läuft.", "Claude-Schlüssel ist hinterlegt." if option("claude_api_key") else "Kein Claude-Schlüssel hinterlegt: Fotos, freier Text und Instagram gehen noch nicht.")
     ThreadingHTTPServer(("0.0.0.0", 8099), Handler).serve_forever()
