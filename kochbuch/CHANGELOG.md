@@ -1,5 +1,9 @@
 # Änderungen
 
+## 1.9.0
+- Symbol für das Kochbuch: neun Motive neben dem Namen in den Einstellungen, in jedem Design anders gezeichnet
+- Name und Symbol stehen oben größer
+
 ## 1.8.2
 - Woche: „Gericht planen“ steht nur noch an leeren Tagen, sonst gibt es ein kleines Plus unter dem Datum
 - Einstellungen: sieben kurze Bereiche zum Aufklappen, mit der aktuellen Auswahl daneben
