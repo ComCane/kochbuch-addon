@@ -1,5 +1,9 @@
 # Änderungen
 
+## 1.9.1
+- Eigene Schrift für den Namen des Kochbuchs in jedem Design
+- Das Symbol steht ohne Kachel direkt vor dem Namen, in den Farben des Designs
+
 ## 1.9.0
 - Symbol für das Kochbuch: neun Motive neben dem Namen in den Einstellungen, in jedem Design anders gezeichnet
 - Name und Symbol stehen oben größer

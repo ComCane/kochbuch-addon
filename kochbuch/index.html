@@ -38,12 +38,19 @@ label{display:grid;gap:6px;font-weight:600}.hint{color:var(--soft);font-size:14p
 <style>
 .top{background:var(--band)}
 .top .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:16px}
+@font-face{font-family:Pacifico;src:url(fonts/pacifico.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Caprasimo;src:url(fonts/caprasimo.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:"Nunito Titel";src:url(fonts/nunito.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:"Caveat Brush";src:url(fonts/caveat-brush.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:"Fredericka the Great";src:url(fonts/fredericka-the-great.woff2) format('woff2');font-weight:400;font-display:swap}
 .top h1{font-size:34px;flex:1 1 0;overflow-wrap:anywhere}
-/* Symbol des Kochbuchs: dieselbe Zeichnung, je Design eigene Farben und Kachel. Papier und Kreide nehmen die Strichzeichnungen. */
-.sym{--sa:var(--n1);--sb:var(--n2);--sc:var(--n3);--sd:var(--n4);display:grid;place-items:center;flex:none;width:62px;height:62px;border-radius:50%;background:var(--n0)}.sym svg{width:76%;height:76%;overflow:visible;display:block}
+#title{font:400 34px/1.25 var(--title,Pacifico),cursive;letter-spacing:0;font-synthesis:none;text-wrap:wrap;-webkit-text-stroke:var(--tst,0) currentColor}
+/* Symbol des Kochbuchs: steht wie ein Buchstabe vor dem Namen, dieselbe Zeichnung in den Farben des Designs. Papier und Kreide nehmen die Strichzeichnungen. */
+.sym{--sa:var(--n0);--sb:var(--n1);--sc:var(--n2);--sd:var(--n3);display:block;flex:none;width:52px;height:52px}.sym svg{width:100%;height:100%;overflow:visible;display:block}
+#sym{display:inline-block;width:1.2em;height:1.2em;margin-right:.22em;vertical-align:-.3em}
 .sa{fill:var(--sa)}.sb{fill:var(--sb)}.sc{fill:var(--sc)}.sd{fill:var(--sd)}.ta,.tb,.tc{fill:none;stroke:var(--sa);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.tb{stroke:var(--sb)}.tc{stroke:var(--sc)}
-.syms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px}.syms button{aspect-ratio:1;min-height:0;padding:5px;border:2px solid transparent;border-radius:20px;background:none}.syms button[aria-pressed=true]{border-color:var(--link)}.syms .sym{width:100%;height:auto;aspect-ratio:1;max-width:62px}.syms small{font-size:14px;color:var(--soft)}
-.named{display:flex;align-items:center;gap:12px}.named label{flex:1}.named .sym{align-self:end;width:54px;height:54px}
+.syms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px}.syms button{aspect-ratio:1;min-height:0;padding:5px;border:2px solid transparent;border-radius:20px;background:none}.syms button[aria-pressed=true]{border-color:var(--link)}.syms .sym{width:100%;height:auto;aspect-ratio:1;max-width:46px}.syms small{font-size:14px;color:var(--soft)}
+.named{display:flex;align-items:center;gap:12px}.named label{flex:1}.named .sym{align-self:end;width:46px;height:46px}
 .top button{background:light-dark(#ffffffb8,#ffffff1a)}
 .ic{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.ib{width:48px;height:48px;padding:0;flex:none}
 #addb.busy .ic{animation:turn 1.2s linear infinite}@keyframes turn{to{transform:rotate(1turn)}}
@@ -54,7 +61,7 @@ nav a[aria-current=page]{background:var(--tint);color:var(--link)}
 #note{background:var(--sun);color:var(--on);padding:12px max(16px,3vw);font-weight:500}
 </style>
 <div id="doodles" aria-hidden="true"></div>
-<header class="top"><div class="wrap"><p id="date"></p><span class="sym" id="sym" hidden></span><h1 id="name">Mein Kochbuch</h1><claude-share></claude-share><button class="ib" data-a="add" id="addb" aria-label="Neues Rezept"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="ib" data-a="settings" aria-label="Einstellungen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>
+<header class="top"><div class="wrap"><p id="date"></p><h1 id="title"><span class="sym" id="sym" hidden></span><span id="name">Mein Kochbuch</span></h1><claude-share></claude-share><button class="ib" data-a="add" id="addb" aria-label="Neues Rezept"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="ib" data-a="settings" aria-label="Einstellungen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>
 <div class="navband"><nav aria-label="Bereiche"><a href="#rezepte">Rezepte</a><a href="#woche">Woche</a><a href="#einkauf">Einkauf</a></nav></div>
 <div id="note" role="status" hidden></div>
 
@@ -167,9 +174,11 @@ button.tip{background:none;border:1.5px dashed var(--line)}button.tag[aria-press
 :root[data-look] .top .wrap{padding-top:22px}
 :root[data-look] #date{display:block;width:100%;margin-bottom:-6px;color:var(--soft);font-weight:600}
 :root[data-look] :is(button,.btn){border-radius:99px}
-:root[data-look=flatwhite] .sym{--sa:light-dark(#9a663b,#dcb68b);--sb:light-dark(#4f3220,#f6e9d8);--sc:light-dark(#fbf1e2,#4a372b);--sd:light-dark(#deb07a,#a9764a);border-radius:30%;background:linear-gradient(155deg,light-dark(#fffefb,#54433a),light-dark(#e6dbcd,#30261f));box-shadow:0 5px 14px light-dark(#6b524038,#0007),inset 0 1px 0 light-dark(#fff,#ffffff33)}
+:root[data-look=flatwhite]{--title:Caprasimo}:root[data-look=glas]{--title:"Nunito Titel",var(--face)}:root[data-look=glas] #title{font-weight:800;letter-spacing:-.02em}
+:root[data-look=flatwhite] .sym{--sa:light-dark(#9a663b,#dcb68b);--sb:light-dark(#4f3220,#f6e9d8);--sc:light-dark(#fbf1e2,#4a372b);--sd:light-dark(#d39a5c,#a9764a)}
 :root[data-look=flatwhite] .sym[data-sym=pfanne]{--sa:#fffaf0;--sc:light-dark(#9a663b,#7a5233);--sd:light-dark(#e2a34c,#d9983f)}
-:root[data-look=glas] .sym{--sa:#fff;--sb:#ffffffc4;--sc:var(--g2);--sd:var(--g1);border-radius:30%;background:radial-gradient(90% 60% at 30% 0,#ffffff80,transparent 70%),linear-gradient(150deg,var(--g1),var(--g2));border:1.5px solid #ffffff8c;box-shadow:0 6px 18px light-dark(#28326b40,#0007),inset 0 -6px 14px #ffffff2e}
+:root[data-look=glas] .sym{--g3:light-dark(var(--g2),color-mix(in srgb,var(--g2) 62%,#fff));--sa:var(--gu);--sb:var(--g3);--sc:#fff;--sd:var(--g1);filter:drop-shadow(0 2px 4px light-dark(#28326b38,#0006))}
+:root[data-look=glas] .sym[data-sym=pfanne]{--sa:#fff;--sc:color-mix(in srgb,var(--g1) 55%,#fff);--sd:#ffbf3d}
 :root[data-look] .syms button{border-radius:24px}
 :root[data-look] :is(input,textarea,select){background:var(--field);border-color:var(--line);border-radius:18px}
 :root[data-look] select option{background:light-dark(#fff,#222);color:var(--ink)}
@@ -201,8 +210,8 @@ button.tip{background:none;border:1.5px dashed var(--line)}button.tag[aria-press
 #doodles{display:none}
 :root[data-look=hand]{--bg:light-dark(#fbfbf8,#272c2f);--ink:light-dark(#28324d,#f4f1e7);--soft:light-dark(#58617b,#c3c6bf);--on:#28324d;--beet:light-dark(#f7d576,#f4de82);--link:light-dark(#2d4f92,#f4de82);--tint:light-dark(#28324d0f,#ffffff14);--line:light-dark(#28324d5c,#f4f1e75c);--sun:#f7d576;--mint:var(--tint);--butter:var(--tint);--field:light-dark(#fff,#1f2427);--sheet:var(--bg);--pane:light-dark(#ffffffb8,#2c3235a6);--glow:var(--ink);--shade:none;--act:var(--beet);--face:"Patrick Hand","Comic Sans MS",cursive;--head:Kalam,"Patrick Hand",cursive;--c0:light-dark(#f8d779,#f4de82);--c1:light-dark(#f5b3a0,#f2a792);--c2:light-dark(#b4d3a4,#a9d8a4);--c3:light-dark(#b3d3e6,#a4d0ea);--wob:255px 18px 225px 18px/18px 225px 18px 255px;
 --back:linear-gradient(light-dark(#7fa6c93b,transparent) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,light-dark(#7fa6c93b,transparent) 1px,transparent 1px) 0 0/22px 22px,radial-gradient(60vmax 22vmax at 20% 12%,light-dark(transparent,#ffffff14),transparent 70%),radial-gradient(70vmax 18vmax at 85% 58%,light-dark(transparent,#ffffff10),transparent 70%),radial-gradient(50vmax 26vmax at 10% 92%,light-dark(transparent,#ffffff12),transparent 70%),var(--bg)}
-:root[data-look=hand][data-mode=dark]{--head:"Cabin Sketch","Patrick Hand",cursive}
-@media(prefers-color-scheme:dark){:root[data-look=hand]:not([data-mode]){--head:"Cabin Sketch","Patrick Hand",cursive}}
+:root[data-look=hand][data-mode=dark]{--head:"Cabin Sketch","Patrick Hand",cursive;--title:"Fredericka the Great";--tst:.6px}
+@media(prefers-color-scheme:dark){:root[data-look=hand]:not([data-mode]){--head:"Cabin Sketch","Patrick Hand",cursive;--title:"Fredericka the Great";--tst:.6px}}
 :root[data-look=hand] body{font-size:18px;line-height:1.45}
 :root[data-look=hand] :is(button,.btn,label,b,nav a,.chip){font-weight:400;font-size:18px}
 :root[data-look=hand] :is(.hint,.card small,.ent small){font-size:16px}
@@ -220,7 +229,7 @@ button.tip{background:none;border:1.5px dashed var(--line)}button.tag[aria-press
 :root[data-look=hand] .day.today{outline:0;background:light-dark(#fdf3cf,#3a3d35);border-color:var(--link)}
 :root[data-look=hand] .ent{background:var(--field);border-width:1.5px}
 :root[data-look=hand] .plus{border-style:dashed}
-:root[data-look=hand] .sym{background:radial-gradient(closest-side,var(--bg) 62%,transparent);border-radius:0}:root[data-look=hand] .sym svg{width:100%;height:100%}:root[data-look=hand] .syms button{border-color:transparent;background:none}:root[data-look=hand] .syms button[aria-pressed=true]{border-color:var(--link)}
+:root[data-look=hand]{--title:"Caveat Brush"}:root[data-look=hand] .sym{background:radial-gradient(closest-side,var(--bg) 62%,transparent)}:root[data-look=hand] #sym{width:1.35em;height:1.35em;vertical-align:-.4em}:root[data-look=hand] .syms button{border-color:transparent;background:none}:root[data-look=hand] .syms button[aria-pressed=true]{border-color:var(--link)}
 :root[data-look=hand] .empty{background:var(--pane);color:var(--ink)}
 :root[data-look=hand] :is(.shop li,.ing label){border-bottom-style:dashed}
 :root[data-look=hand] li::marker{font-family:Kalam,"Patrick Hand",cursive}:root[data-look=hand] .seg{border-radius:18px}
@@ -333,22 +342,22 @@ Object.assign(ART,{
  besteck:['M25 14L26 36Q30 46 36 46Q43 45 46 36L46 14ZM64 12Q80 24 77 54L64 55Z','M25 12L26 35Q29 46 36 47Q44 45 46 35L47 13M33 13L33 33M40 12L40 33M33 47L32 88Q36 92 40 88L39 47M64 90Q63 50 64 11Q80 24 77 55L65 56M64 90Q69 93 71 88L71 56'],
  besen:['M50 58Q26 44 30 22Q36 8 50 8Q65 8 70 22Q74 44 50 58Z','M48 59Q24 44 30 21Q37 7 51 8Q66 9 70 23Q73 45 52 59M49 58Q36 40 42 18Q46 8 50 8Q58 10 60 20Q64 42 51 58M50 9L50 57M44 59Q50 56 56 59L55 67Q50 69 45 67ZM46 68L44 91Q50 96 56 91L54 68'],
  buch:['M20 14Q50 10 79 13Q82 50 80 84Q50 88 21 86Q18 50 20 14Z','M20 14Q50 10 79 13Q82 50 80 84Q50 88 21 86Q18 50 20 14ZM32 13Q30 50 33 86M56 52Q40 42 44 33Q50 26 56 35Q62 25 69 33Q72 42 56 52M44 66Q56 64 69 66M48 74Q56 73 64 74']});
-/* Auswahl für das Kochbuch: Name, Farben für Pastell (Grund, vier Töne), Verlauf für Glas, Zeichnung im Feld 100 mal 100 */
+/* Auswahl für das Kochbuch: Name, vier Farben für Pastell, Verlauf für Glas, Zeichnung im Feld 100 mal 100 */
 const SYMS={
- topf:['Topf','#fceab8 #e58f86 #c96f68 #fff3e6 #fff3e6','#ff8a7a #d9438a','<circle class="sb" cx="50" cy="20" r="6"/><path class="sb" d="M20 40Q22 25 50 25T80 40Z"/><rect class="sb" x="6" y="50" width="88" height="10" rx="5"/><path class="sa" d="M18 45H82V72Q82 86 68 86H32Q18 86 18 72Z"/><path class="tc" d="M30 56V70"/>'],
- pfanne:['Pfanne','#dceee4 #fffdf6 #7d6c8a #b3a4bd #f8c95c','#5fb8ff #3a5be0','<path class="tb" style="stroke-width:11" d="M70 30L89 11"/><circle class="sb" cx="43" cy="57" r="35"/><circle class="sc" cx="43" cy="57" r="28"/><path class="sa" d="M27 55Q25 41 39 41Q47 34 56 42Q67 47 62 58Q64 70 50 71Q41 78 33 69Q24 66 27 55Z"/><circle class="sd" cx="45" cy="56" r="8"/>'],
- muetze:['Kochmütze','#dccdf0 #fffdfc #b79ad0 #d8c6ea #d8c6ea','#b28bff #6a4be0','<path class="sa" d="M26 62C6 58 8 28 32 30C36 10 64 10 68 30C92 28 94 58 74 62V70H26Z"/><rect class="sb" x="26" y="73" width="48" height="14" rx="5"/><path class="tc" d="M42 48V61M58 48V61"/>'],
- besteck:['Besteck','#fbe3e6 #a987c4 #7d5f9a #fffdfc #fffdfc','#ff9ac0 #c04fd0','<path class="ta" style="stroke-width:6" d="M24 14V34M34 14V34M44 14V34"/><path class="sa" d="M21 32H47Q47 48 38 50V84Q38 88 34 88T30 84V50Q21 48 21 32Z"/><path class="sb" d="M62 11Q82 22 80 56H70V84Q70 88 66 88T62 84Z"/>'],
- besen:['Schneebesen','#d3e6f7 #e79bb0 #7f93b8 #c9788f #c9788f','#6fe0cf #1f8fc4','<g transform="rotate(35 50 50)"><path class="tb" d="M50 58C20 46 26 6 50 6S80 46 50 58ZM50 58C38 44 40 8 50 6S62 44 50 58Z"/><rect class="sa" x="44" y="60" width="12" height="36" rx="6"/><rect class="sb" x="41" y="55" width="18" height="9" rx="4"/></g>'],
- buch:['Kochbuch','#fdf3d3 #8fbf8a #6a9d68 #fffdf6 #e58f86','#63d98f #128f8a','<rect class="sa" x="18" y="10" width="66" height="80" rx="9"/><path class="sb" d="M27 10H33V90H27Q18 90 18 81V19Q18 10 27 10Z"/><circle class="sc" cx="59" cy="42" r="18"/><path class="sd" d="M59 53Q45 44 49 36Q54 31 59 37Q64 31 69 36Q73 44 59 53Z"/><path class="tc" d="M47 73H71"/>'],
- nudeln:['Nudeln','#d3e6f7 #7fa9cf #a9765c #fffdf6 #f6cf73','#ffc15a #f0673a','<path class="tb" d="M54 38L82 7M66 40L94 13"/><path class="sd" d="M20 52Q20 28 50 28T80 52Z"/><path class="tc" style="stroke-width:4" d="M30 48Q32 36 44 36M46 48Q50 36 62 40"/><path class="sa" d="M9 50H91Q90 80 64 85V89H36V85Q10 80 9 50Z"/><path class="tc" d="M22 62H78"/>'],
- karotte:['Karotte','#dceee4 #f2a565 #7fb37a #fbd3ad #fbd3ad','#ffb04d #e8553f','<path class="sb" d="M36 36Q12 36 6 22Q24 14 38 32ZM36 34Q26 14 36 3Q50 14 42 33Z"/><path class="sa" d="M30 38Q44 22 62 34Q72 60 92 93Q56 82 34 64Q20 50 30 38Z"/><path class="tc" d="M52 44L62 40M56 60L68 54M44 54L36 58"/>'],
- tomate:['Tomate','#fceab8 #e2736b #7fb37a #f7bdb4 #f7bdb4','#ff7d6b #d0304f','<path class="sa" d="M50 28Q91 18 91 56Q88 90 50 90Q12 90 9 56Q9 18 50 28Z"/><path class="sb" d="M50 35Q34 44 24 32Q35 20 46 24L48 11Q53 7 56 13L54 24Q66 20 76 32Q66 44 50 35Z"/><path class="tc" d="M23 58Q22 50 27 45"/>']};
-function symSet(e,k){const y=SYMS[k],id=k+hand();e.hidden=!y;if(!y||e.dataset.id===id)return;e.dataset.id=id;e.dataset.sym=k;y[1].split(' ').forEach((c,i)=>e.style.setProperty('--n'+i,c));y[2].split(' ').forEach((c,i)=>e.style.setProperty('--g'+(i+1),c));
- e.innerHTML=hand()?`<svg viewBox="0 0 104 104" aria-hidden="true">${motif(k,0,2,1,{topf:3,pfanne:0,muetze:1,besteck:2,besen:2,buch:0,nudeln:3,karotte:1,tomate:1}[k],k==='besen'?32:0)}</svg>`:`<svg viewBox="0 0 100 100" aria-hidden="true">${y[3]}</svg>`}
+ topf:['Topf','#e58f86 #c96f68 #fff3e6 #fff3e6','#ff8a7a #d9438a','<circle class="sb" cx="50" cy="20" r="6"/><path class="sb" d="M20 40Q22 25 50 25T80 40Z"/><rect class="sb" x="6" y="50" width="88" height="10" rx="5"/><path class="sa" d="M18 45H82V72Q82 86 68 86H32Q18 86 18 72Z"/><path class="tc" d="M30 56V70"/>'],
+ pfanne:['Pfanne','#fffdf6 #7d6c8a #b3a4bd #f8c95c','#5fb8ff #3a5be0','<path class="tb" style="stroke-width:11" d="M70 30L89 11"/><circle class="sb" cx="43" cy="57" r="35"/><circle class="sc" cx="43" cy="57" r="28"/><path class="sa" d="M27 55Q25 41 39 41Q47 34 56 42Q67 47 62 58Q64 70 50 71Q41 78 33 69Q24 66 27 55Z"/><circle class="sd" cx="45" cy="56" r="8"/>'],
+ muetze:['Kochmütze','#cbb5e8 #9273bb #f8f2fd #f8f2fd','#b28bff #6a4be0','<path class="sa" d="M26 62C6 58 8 28 32 30C36 10 64 10 68 30C92 28 94 58 74 62V70H26Z"/><rect class="sb" x="26" y="73" width="48" height="14" rx="5"/><path class="tc" d="M42 48V61M58 48V61"/>'],
+ besteck:['Besteck','#a987c4 #7d5f9a #fffdfc #fffdfc','#ff9ac0 #c04fd0','<path class="ta" style="stroke-width:6" d="M24 14V34M34 14V34M44 14V34"/><path class="sa" d="M21 32H47Q47 48 38 50V84Q38 88 34 88T30 84V50Q21 48 21 32Z"/><path class="sb" d="M62 11Q82 22 80 56H70V84Q70 88 66 88T62 84Z"/>'],
+ besen:['Schneebesen','#e79bb0 #7f93b8 #c9788f #c9788f','#6fe0cf #1f8fc4','<g transform="rotate(35 50 50)"><path class="tb" d="M50 58C20 46 26 6 50 6S80 46 50 58ZM50 58C38 44 40 8 50 6S62 44 50 58Z"/><rect class="sa" x="44" y="60" width="12" height="36" rx="6"/><rect class="sb" x="41" y="55" width="18" height="9" rx="4"/></g>'],
+ buch:['Kochbuch','#8fbf8a #6a9d68 #fffdf6 #e58f86','#63d98f #128f8a','<rect class="sa" x="18" y="10" width="66" height="80" rx="9"/><path class="sb" d="M27 10H33V90H27Q18 90 18 81V19Q18 10 27 10Z"/><circle class="sc" cx="59" cy="42" r="18"/><path class="sd" d="M59 53Q45 44 49 36Q54 31 59 37Q64 31 69 36Q73 44 59 53Z"/><path class="tc" d="M47 73H71"/>'],
+ nudeln:['Nudeln','#7fa9cf #a9765c #fffdf6 #f6cf73','#ffc15a #f0673a','<path class="tb" d="M54 38L82 7M66 40L94 13"/><path class="sd" d="M20 52Q20 28 50 28T80 52Z"/><path class="tc" style="stroke-width:4" d="M30 48Q32 36 44 36M46 48Q50 36 62 40"/><path class="sa" d="M9 50H91Q90 80 64 85V89H36V85Q10 80 9 50Z"/><path class="tc" d="M22 62H78"/>'],
+ karotte:['Karotte','#f2a565 #7fb37a #fbd3ad #fbd3ad','#ffb04d #e8553f','<path class="sb" d="M36 36Q12 36 6 22Q24 14 38 32ZM36 34Q26 14 36 3Q50 14 42 33Z"/><path class="sa" d="M30 38Q44 22 62 34Q72 60 92 93Q56 82 34 64Q20 50 30 38Z"/><path class="tc" d="M52 44L62 40M56 60L68 54M44 54L36 58"/>'],
+ tomate:['Tomate','#e2736b #7fb37a #f7bdb4 #f7bdb4','#ff7d6b #d0304f','<path class="sa" d="M50 28Q91 18 91 56Q88 90 50 90Q12 90 9 56Q9 18 50 28Z"/><path class="sb" d="M50 35Q34 44 24 32Q35 20 46 24L48 11Q53 7 56 13L54 24Q66 20 76 32Q66 44 50 35Z"/><path class="tc" d="M23 58Q22 50 27 45"/>']};
+let symN=0;function symSet(e,k){const y=SYMS[k],id=k+hand();e.hidden=!y;if(!y||e.dataset.id===id)return;e.dataset.id=id;e.dataset.sym=k;y[1].split(' ').forEach((c,i)=>e.style.setProperty('--n'+i,c));y[2].split(' ').forEach((c,i)=>e.style.setProperty('--g'+(i+1),c));
+ e.innerHTML=hand()?`<svg viewBox="0 0 104 104" aria-hidden="true">${motif(k,0,2,1,{topf:3,pfanne:0,muetze:1,besteck:2,besen:2,buch:0,nudeln:3,karotte:1,tomate:1}[k],k==='besen'?32:0)}</svg>`:`<svg viewBox="0 0 100 100" aria-hidden="true"><linearGradient id="sg${++symN}" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="70" y2="100"><stop style="stop-color:color-mix(in srgb,var(--g1) 72%,#fff)"/><stop offset=".45" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g3,var(--g2))"/></linearGradient>${y[3]}</svg>`;e.style.setProperty('--gu',`url(#sg${symN})`)}
 const symAll=()=>{for(const e of document.querySelectorAll('.sym[data-sym]'))symSet(e,e.dataset.sym)};
 // Der Name füllt den Platz neben dem Symbol: so groß wie möglich in einer Zeile, sehr lange Namen brechen um
-function fitName(){const e=$('#name'),max=46;e.style.whiteSpace='nowrap';e.style.fontSize=max+'px';const w=e.scrollWidth,c=e.clientWidth;if(!c)return;const z=w>c?Math.floor(max*c/w*.98):max;e.style.fontSize=Math.max(z,24)+'px';if(z<24)e.style.whiteSpace=''}
+function fitName(){const e=$('#title'),max=48;e.style.whiteSpace='nowrap';e.style.fontSize=max+'px';const w=e.scrollWidth,c=e.clientWidth;if(!c)return;const z=w>c?Math.floor(max*c/w*.98):max;e.style.fontSize=Math.max(z,24)+'px';if(z<24)e.style.whiteSpace=''}
 addEventListener('resize',()=>fitName());document.fonts?.ready.then(()=>fitName());document.fonts?.addEventListener?.('loadingdone',()=>fitName());
 const motif=(k,x,y,z,c,a=0)=>`<g transform="translate(${x} ${y}) rotate(${a} ${50*z} ${50*z}) scale(${z})" style="--ac:var(--c${c})"><path class="db" d="${ART[k][0]}" transform="translate(4 4)"/><path class="dl" d="${ART[k][1]}"/></g>`;
 const hand=()=>document.documentElement.dataset.look==='hand';

@@ -853,6 +853,10 @@ class Handler(BaseHTTPRequestHandler):
         if path == "shim.js":
             with open(os.path.join(HERE, "shim.js"), "rb") as f:
                 return self.reply(f.read(), kind="text/javascript; charset=utf-8")
+        m = re.fullmatch(r"fonts/([a-z-]+\.woff2)", path)
+        if m and os.path.isfile(os.path.join(HERE, "fonts", m[1])):
+            with open(os.path.join(HERE, "fonts", m[1]), "rb") as f:
+                return self.reply(f.read(), kind="font/woff2", extra={"Cache-Control": "private, max-age=2592000"})
         if path == "api/changes":
             q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
             return self.reply(changes(int(q.get("since", ["0"])[0])))
