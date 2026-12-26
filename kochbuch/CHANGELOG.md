@@ -1,5 +1,10 @@
 # Änderungen
 
+## 1.10.0
+- Woche: Portionen stehen neben dem Gericht und lassen sich mit Minus und Plus direkt ändern
+- Reste einplanen: Ab 4 Portionen zeigen leere Tage danach, wie viel übrig ist. Ein Tipp legt die Portionen auf den Tag
+- Reste zählen auf der Einkaufsliste nicht noch einmal
+
 ## 1.9.1
 - Eigene Schrift für den Namen des Kochbuchs in jedem Design
 - Das Symbol steht ohne Kachel direkt vor dem Namen, in den Farben des Designs

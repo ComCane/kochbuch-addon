@@ -24,6 +24,9 @@ Einstellungen > Import und Sicherung > „Aus KptnCook übernehmen“: Mit E-Mai
 ## Nährwerte und Kategorien
 Über „Jetzt ergänzen“ auf der Rezeptseite schätzt Claude für alle noch nicht eingeordneten Rezepte die Nährwerte und vergibt Kategorien. Dafür braucht es den Claude-Schlüssel. Neue Rezepte werden beim Eintragen automatisch eingeordnet. Die Werte sind Schätzungen und nicht für medizinische Zwecke gedacht.
 
+## Portionen und Reste
+Im Wochenplan auf die Portionen neben dem Gericht tippen und mit Minus und Plus ändern. Ab 4 Portionen erscheint an leeren Tagen ein Hinweis wie „2 übrig“, bis sechs Tage nach dem Kochtag. Ein Tipp darauf plant dort die übliche Zahl an Portionen als Rest ein. Übrig ist, was über die „Üblichen Portionen“ aus den Einstellungen hinausgeht. Wird das Gericht gelöscht, verschoben oder kleiner, passen sich die Reste an.
+
 ## Kochtimer
 Im Kochmodus erscheint unter dem Schritt ein Knopf für jede erkannte Zeit. Bei „8 bis 10 Minuten“ klingelt es nach 8 Minuten. An jedem laufenden Timer steht, wessen Handy benachrichtigt wird. Vorausgewählt ist das Handy der angemeldeten Person, danach die letzte Auswahl auf diesem Gerät. Die Namen kommen aus den Personen in Home Assistant. In den Einstellungen unter „Kochtimer“ lassen sie sich ändern. Dafür muss die Home-Assistant-App auf dem Handy angemeldet sein und Mitteilungen senden dürfen. Startet das Add-on neu, während ein Timer läuft, entfällt die Meldung aufs Handy.
 
