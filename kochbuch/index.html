@@ -13,7 +13,7 @@ shop/{Montag JJJJ-MM-TT}: { state:{zutatKey:{s:"done|need|",a:"Menge"}}, extra:{
 meta/settings: { icon:'topf|pfanne|…|' (Schlüssel aus SYMS, leer = ohne), servings, mainKcal, catVersion:2, categories:[ohne Hauptgericht, Low Carb, High Protein: die ergeben sich aus den Nährwerten], pantry:[], notPantry:[Zutat-Schlüssel, die trotz Ähnlichkeit gekauft werden], bringHelper, list:'todo.…', phones:{mobile_app_…:'Name'} }
 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;700&family=Roboto:wght@400;500;600;700&family=Kalam:wght@700&family=Cabin+Sketch:wght@700&family=Patrick+Hand&display=swap">
-<script>try{const l=localStorage.getItem("kb-look"),m=localStorage.getItem("kb-mode");if(["flatwhite","glas","hand"].includes(l))document.documentElement.dataset.look=l;if(["light","dark"].includes(m))document.documentElement.dataset.mode=m}catch{}</script>
+<script>try{const l=localStorage.getItem("kb-look"),m=localStorage.getItem("kb-mode");if(["flatwhite","glas","beere","hand"].includes(l))document.documentElement.dataset.look=l;if(["light","dark"].includes(m))document.documentElement.dataset.mode=m}catch{}</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fffdfc,#231d25);--ink:light-dark(#463744,#f4eaf0);--soft:light-dark(#735f70,#c9b7c6);--on:#463744;--beet:#dccdf0;--band:light-dark(#fbe3e6,#3a2d3b);--link:light-dark(#77508f,#dcc3f0);--tint:light-dark(#f7f0f7,#33293a);--line:light-dark(#ecdfe9,#4a3d4f);--sun:#fceab8;--mint:light-dark(#dcefe2,#2f423b);--butter:light-dark(#fdf3d3,#40382b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -42,6 +42,8 @@ label{display:grid;gap:6px;font-weight:600}.hint{color:var(--soft);font-size:14p
 @font-face{font-family:Caprasimo;src:url(fonts/caprasimo.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:"Nunito Titel";src:url(fonts/nunito.woff2) format('woff2');font-weight:800;font-display:swap}
 @font-face{font-family:"Caveat Brush";src:url(fonts/caveat-brush.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fonts/fraunces.woff2) format('woff2');font-weight:900;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
 @font-face{font-family:"Fredericka the Great";src:url(fonts/fredericka-the-great.woff2) format('woff2');font-weight:400;font-display:swap}
 .top h1{font-size:34px;flex:1 1 0;overflow-wrap:anywhere}
 #title{font:400 34px/1.25 var(--title,Pacifico),cursive;letter-spacing:0;font-synthesis:none;text-wrap:wrap;-webkit-text-stroke:var(--tst,0) currentColor}
@@ -248,6 +250,30 @@ button.tip{background:none;border:1.5px dashed var(--line)}button.tag[aria-press
 :root[data-look=hand][data-mode=dark] .db{opacity:.34}@media(prefers-color-scheme:dark){:root[data-look=hand]:not([data-mode]) .db{opacity:.34}}
 :root[data-look=hand] dialog{border:2px solid var(--ink)}
 @media(max-width:759px){:root[data-look=hand] #dlg{border:0}}
+/* Blaubeere: cremiger Grund, alles in einem Blau, kräftige Serifen, keine Schatten */
+:root[data-look=beere]{--bg:light-dark(#fffdf0,#10233a);--ink:light-dark(#2865a6,#f7efd0);--soft:light-dark(#4b73a1,#b4c5d8);--on:light-dark(#fff,#10233a);--beet:light-dark(#2f6fb5,#9cc7f3);--link:light-dark(#2f6fb5,#9cc7f3);--cream:light-dark(#f8f0cf,#1b3654);--tint:var(--cream);--line:light-dark(#2f6fb540,#9cc7f340);--sun:light-dark(#f3d27a,#e8c668);--mint:var(--cream);--butter:var(--cream);--field:light-dark(#fffefa,#152c48);--sheet:var(--bg);--pane:none;--glow:transparent;--shade:none;--act:var(--beet);--back:var(--bg);--p0:#f8e3a4;--p1:#c5dbef;--p2:#f6cfc0;--p3:#cfe3cd;--p4:#f3d5a8;--p5:#d5d8ef;--ps:#ecc766;--face:Figtree,system-ui,sans-serif;--title:Fraunces}
+:root[data-look=beere] :is(h1,h2,h3,.card b,.day>div:first-child b,.sets summary b,.ent .o>span:last-child,.shop b){font-family:Fraunces,Georgia,serif;font-weight:900;letter-spacing:-.02em;font-synthesis:none}
+:root[data-look=beere] :is(#title,.mark){font-weight:900;letter-spacing:-.025em}
+:root[data-look=beere] .top .wrap{padding-top:0;row-gap:16px}
+:root[data-look=beere] #date{margin:0 0 2px;padding:11px 0;text-align:center;font-size:15px;color:var(--ink);background:var(--cream);box-shadow:0 0 0 100vmax var(--cream);clip-path:inset(0 -100vmax)}
+:root[data-look=beere] .card.card.card{padding:0;border:0;border-radius:0}:root[data-look=beere] .card .pic{border-radius:16px}:root[data-look=beere] .card :is(b,small){padding-inline:2px}:root[data-look=beere] .card b{font-size:19px;line-height:1.15}
+:root[data-look=beere] .day.day.day{padding:16px 0;margin:0;border:0;border-top:1.5px solid var(--line);border-radius:0}
+:root[data-look=beere] .day.day.day.today{outline:0;border-top:3px solid var(--link)}
+:root[data-look=beere] .ent{border-radius:16px}:root[data-look=beere] .ent .o>span:last-child{line-height:1.15}:root[data-look=beere] .ent small{font-family:var(--face);font-weight:500;letter-spacing:0;margin-top:3px}
+:root[data-look=beere] :is(.quick.quick.quick,.rich.rich.rich,.send.send.send){background:var(--cream);border:0;border-radius:18px}
+:root[data-look=beere] .shop.shop:not(:empty){padding:0;border:0;border-radius:0}
+:root[data-look=beere] :is(input:not([type=checkbox]),textarea,select){border-color:var(--line);border-radius:14px}:root[data-look=beere] input[type=checkbox]{accent-color:var(--link)}
+:root[data-look=beere] :is(.chip,.top .ib,.wk .ib){background:none;border:1.5px solid var(--link);color:var(--link)}
+:root[data-look=beere] .chip[aria-pressed=true]{background:var(--act);color:var(--on)}
+:root[data-look=beere] .main{box-shadow:none;font-weight:600}
+:root[data-look=beere] .seg button[aria-pressed=true]{background:var(--act);color:var(--on);box-shadow:none}
+:root[data-look=beere] .cnav [aria-pressed=true]{color:#10233a!important}
+:root[data-look=beere] nav{background:var(--bg);border-color:var(--link)}:root[data-look=beere] nav a{color:var(--link)}:root[data-look=beere] nav a[aria-current=page]{background:var(--act);color:var(--on);box-shadow:none}
+:root[data-look=beere] .empty{background:var(--cream);color:var(--ink);border-radius:18px}
+:root[data-look=beere] #toast{background:light-dark(#1f4f86,#f7efd0);color:light-dark(#fffdf0,#10233a);border-radius:18px}
+:root[data-look=beere] .tm{background:light-dark(#2f6fb5,#f7efd0);color:light-dark(#fffdf0,#10233a);box-shadow:none}
+:root[data-look=beere] .sym{--sa:var(--link);--sb:light-dark(#1d4a7e,#f7efd0);--sc:light-dark(#fbf3d3,#10233a);--sd:light-dark(#93bce4,#e8c668)}
+:root[data-look=beere] .sym[data-sym=pfanne]{--sa:#fffdf0;--sb:light-dark(#2f6fb5,#f7efd0);--sc:light-dark(#93bce4,#5b8fc4);--sd:#efc65c}
 </style>
 <dialog id="ndlg" aria-labelledby="newh"><div class="bar"><h2 id="newh">Neues Rezept</h2><button class="ib" data-a="nclose" aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><form class="in" data-f="quick"><label for="qt">Woher kommt das Rezept?</label><textarea id="qt" rows="3" placeholder="Rezepttext einfügen"></textarea><div class="row"><button class="main" id="qgo">Eintragen</button><label class="btn file" id="qfoto" hidden>Foto<input type="file" id="f-shots" accept="image/*" multiple data-a="shots" aria-label="Fotos vom Rezept"></label><button type="button" data-a="new">Von Hand</button><button type="button" id="qstop" data-a="stop" hidden>Abbrechen</button></div><p id="qs" role="status" hidden></p></form></dialog>
 <div id="park" hidden></div>
@@ -578,7 +604,7 @@ async function take(text,files){if(busy)return;text=text.trim();const link=(text
  catch(e){status(e.name==='AbortError'?'':e.message||'Das hat nicht geklappt. Versuch es noch einmal.')}
  finally{busy=null;const t=$('#qs').textContent;status(t)}}
 
-const root=document.documentElement,LOOKS=[['','Pastell','background:linear-gradient(#fbe3e6 34%,#fffdfc 34%);--a:#fdf3d3;--c:#dccdf0'],['flatwhite','Flatwhite','background:linear-gradient(165deg,#efece5,#b8ada4);--a:#f7f3ed;--c:#fff;--b:1px solid #fff'],['glas','Glas','background:radial-gradient(circle at 10% 0,#ffb3d2,transparent 65%),radial-gradient(circle at 100% 40%,#8fc6ff,transparent 65%),radial-gradient(circle at 20% 100%,#a4ecd6,transparent 60%),#dcd0ff;--a:#ffffff85;--c:#ffffffb8;--b:1px solid #ffffffd9'],['hand','Papier','background:linear-gradient(#7fa6c955 1px,transparent 1px) 0 0/9px 9px,linear-gradient(90deg,#7fa6c955 1px,transparent 1px) 0 0/9px 9px,#fbfbf8;--a:#fff;--c:#f7d576;--b:1.5px solid #28324d','light'],['hand','Kreide','background:radial-gradient(circle at 30% 20%,#ffffff26,transparent 60%),#272c2f;--a:transparent;--c:#f4de82;--b:1.5px solid #f4f1e7','dark']];
+const root=document.documentElement,LOOKS=[['','Pastell','background:linear-gradient(#fbe3e6 34%,#fffdfc 34%);--a:#fdf3d3;--c:#dccdf0'],['flatwhite','Flatwhite','background:linear-gradient(165deg,#efece5,#b8ada4);--a:#f7f3ed;--c:#fff;--b:1px solid #fff'],['glas','Glas','background:radial-gradient(circle at 10% 0,#ffb3d2,transparent 65%),radial-gradient(circle at 100% 40%,#8fc6ff,transparent 65%),radial-gradient(circle at 20% 100%,#a4ecd6,transparent 60%),#dcd0ff;--a:#ffffff85;--c:#ffffffb8;--b:1px solid #ffffffd9'],['beere','Blaubeere','background:linear-gradient(#f8f0cf 22%,#fffdf0 22%);--a:#dfe9ee;--c:#2f6fb5'],['hand','Papier','background:linear-gradient(#7fa6c955 1px,transparent 1px) 0 0/9px 9px,linear-gradient(90deg,#7fa6c955 1px,transparent 1px) 0 0/9px 9px,#fbfbf8;--a:#fff;--c:#f7d576;--b:1.5px solid #28324d','light'],['hand','Kreide','background:radial-gradient(circle at 30% 20%,#ffffff26,transparent 60%),#272c2f;--a:transparent;--c:#f4de82;--b:1.5px solid #f4f1e7','dark']];
 const scheme=()=>root.dataset.mode||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),lookOn=(k,m)=>(root.dataset.look||'')===k&&(!m||scheme()===m);
 const setLook=(k,v)=>{v?root.dataset[k]=v:delete root.dataset[k];try{localStorage.setItem('kb-'+k,v)}catch{}};
 const marks=()=>{for(const b of document.querySelectorAll('[data-a=look]'))b.setAttribute('aria-pressed',lookOn(b.dataset.v,b.dataset.m));for(const b of document.querySelectorAll('[data-a=mode]'))b.setAttribute('aria-pressed',(root.dataset.mode||'')===b.dataset.v);const h=$('#autohint');if(h)h.hidden=!hand();setVals();symAll();draw()};

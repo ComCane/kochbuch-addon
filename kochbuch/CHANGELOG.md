@@ -1,5 +1,8 @@
 # Änderungen
 
+## 1.11.0
+- Neues Design „Blaubeere“: cremiger Grund, alles in einem Blau und kräftige Serifenschrift, dunkel in Nachtblau
+
 ## 1.10.2
 - Neuer Name: WhatsToCook
 
