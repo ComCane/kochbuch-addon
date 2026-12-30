@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WhatsToCook installieren</title>
+<link rel="manifest" href="app.webmanifest?start={{start}}&any={{any}}&mask={{mask}}&bg={{bg}}" crossorigin="use-credentials">
+<link rel="icon" href="_blob/{{any}}"><link rel="apple-touch-icon" href="_blob/{{mask}}"><meta name="theme-color" content="#{{bg}}">
+<style>
+body{margin:0;min-height:100dvh;display:grid;place-items:center;font:18px/1.5 system-ui,sans-serif;background:#fffdf6;color:#2b2a33}
+main{max-width:340px;padding:32px 24px;text-align:center}img{width:132px;height:132px;filter:drop-shadow(0 8px 20px #0002)}
+h1{font-size:28px;margin:18px 0 6px}p{margin:0 0 20px}button,a.b{display:block;width:100%;box-sizing:border-box;min-height:54px;border:0;border-radius:99px;font:600 18px system-ui,sans-serif;background:#2b2a33;color:#fff;margin-bottom:10px;cursor:pointer}
+a{display:inline-block;padding:12px;color:inherit}ol{text-align:left;padding-left:22px;margin:0 0 20px}[hidden]{display:none!important}
+@media(prefers-color-scheme:dark){body{background:#1d1b22;color:#f4f0f6}button{background:#f4f0f6;color:#1d1b22}}
+</style></head><body><main><img src="_blob/{{any}}" alt=""><h1>WhatsToCook</h1>
+<p id="t">Einen Moment …</p><button id="go" hidden>Installieren</button>
+<ol id="how" hidden><li>Tippe im Browser oben rechts auf das Menü ⋮</li><li>Wähle „Zum Startbildschirm hinzufügen“</li><li>Wähle „Installieren“</li></ol>
+<a href="{{start}}">Zurück zum Kochbuch</a></main>
+<script>
+const $=i=>document.getElementById(i),say=(t,go,how)=>{$('t').textContent=t;$('go').hidden=!go;$('how').hidden=!how};let ask=null;
+const byHand=()=>{if(!ask)say('So kommt das Kochbuch auf deinen Startbildschirm:',false,true)};let wait=setTimeout(byHand,3500);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();clearTimeout(wait);ask=e;say('Lege das Kochbuch mit eigenem Symbol auf deinen Startbildschirm.',true)});
+addEventListener('appinstalled',()=>{ask=null;clearTimeout(wait);say('Fertig! Das Symbol erscheint gleich auf deinem Startbildschirm.')});
+$('go').onclick=async()=>{const e=ask;ask=null;if(!e)return byHand();e.prompt();const{outcome}=await e.userChoice;if(outcome==='accepted')say('Wird installiert. Das kann ein paar Sekunden dauern.');else byHand()};
+</script></body></html>

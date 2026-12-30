@@ -58,7 +58,34 @@
     assets: { upload: (blob) => call("api/asset", { method: "POST", headers: { "content-type": blob.type }, body: blob }) },
   };
   window.claude = { use: async (n) => caps[n] || null };
+  // Home Assistant: obere Leiste auf dem Handy ausblenden (offizieller Kiosk-Modus für Apps), Menü öffnen
+  const host = window.parent !== window ? window.parent : null;
+  const ask = (type, more) => host?.postMessage({ type: "home-assistant/" + type, ...more }, location.origin);
+  const stored = () => { try { return localStorage.getItem("kb-bar"); } catch { return null; } };
+  const small = () => { try { return host.innerWidth <= 870; } catch { return innerWidth <= 870; } };
+  let hidden = null;
+  const bar = () => {
+    if (!host) return;
+    const hide = stored() !== "show" && small();
+    if (hide === hidden) return;
+    if (hide) ask("subscribe-properties", { kioskMode: true });
+    else if (hidden) ask("unsubscribe-properties");
+    hidden = hide;
+  };
+  bar();
+  addEventListener("resize", bar);
+  const start = () => { try { return "/" + host.location.pathname.split("/").filter(Boolean).join("/"); } catch { return ""; } };
   window.KB = {
+    embedded: !!host,
+    companion: /Home Assistant\//.test(navigator.userAgent),
+    bar: (show) => { try { localStorage.setItem("kb-bar", show ? "show" : ""); } catch {} bar(); },
+    barShown: () => stored() === "show",
+    menu: () => ask("toggle-menu"),
+    asset: (blob) => caps.assets.upload(blob),
+    install: (any, mask, bg) => {
+      const q = new URLSearchParams({ start: /^\/[\w-]+$/.test(start()) ? start() : "/", any, mask, bg });
+      (host || window).location.href = new URL("app?" + q, location.href).href;
+    },
     import: (body, signal) => post("api/import", body, signal),
     kptncook: (body) => (body ? post("api/kptncook", body) : call("api/kptncook")),
     enrich: (body) => (body ? post("api/enrich", body) : call("api/enrich")),

@@ -845,7 +845,25 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         self.run(self.post)
 
+    def install(self, path):
+        """Seite und Beschreibung, mit denen der Browser das Kochbuch als eigene App ablegt. Gestartet wird die Seitenleisten-Adresse in Home Assistant."""
+        q = {k: v[0] for k, v in urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).items()}
+        for key, form in {"start": r"/[\w-]{1,80}", "any": r"[0-9a-f]{20}\.png", "mask": r"[0-9a-f]{20}\.png", "bg": r"[0-9a-f]{6}"}.items():
+            if not re.fullmatch(form, q.get(key, "")):
+                raise Fail("Bitte die Installation in den Einstellungen des Kochbuchs starten.")
+        if path == "app.webmanifest":
+            icons = [{"src": "_blob/" + q[k], "sizes": "512x512", "type": "image/png", "purpose": v} for k, v in (("any", "any"), ("mask", "maskable"))]
+            return self.reply({"id": "/whatstocook", "name": "WhatsToCook", "short_name": "WhatsToCook", "lang": "de", "start_url": q["start"], "scope": "/", "display": "standalone",
+                               "background_color": "#" + q["bg"], "theme_color": "#" + q["bg"], "icons": icons}, kind="application/manifest+json; charset=utf-8")
+        with open(os.path.join(HERE, "app.html"), encoding="utf-8") as f:
+            page = f.read()
+        for k in ("start", "any", "mask", "bg"):
+            page = page.replace("{{" + k + "}}", q[k])
+        return self.reply(page.encode(), kind="text/html; charset=utf-8")
+
     def get(self, path):
+        if path in ("app", "app.webmanifest"):
+            return self.install(path)
         if path == "":
             with open(os.path.join(HERE, "index.html"), encoding="utf-8") as f:
                 page = f.read().replace("</title>", '</title><script src="shim.js"></script>', 1)

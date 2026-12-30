@@ -1,5 +1,9 @@
 # Änderungen
 
+## 1.12.0
+- Auf dem Handy verschwindet die obere Leiste von Home Assistant. In den Einstellungen lässt sie sich wieder anzeigen
+- Kochbuch als eigene App mit eigenem Symbol auf den Startbildschirm legen, über den Browser des Handys
+
 ## 1.11.0
 - Neues Design „Blaubeere“: cremiger Grund, alles in einem Blau und kräftige Serifenschrift, dunkel in Nachtblau
 

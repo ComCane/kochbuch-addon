@@ -24,6 +24,11 @@ Einstellungen > Import und Sicherung > „Aus KptnCook übernehmen“: Mit E-Mai
 ## Nährwerte und Kategorien
 Über „Jetzt ergänzen“ auf der Rezeptseite schätzt Claude für alle noch nicht eingeordneten Rezepte die Nährwerte und vergibt Kategorien. Dafür braucht es den Claude-Schlüssel. Neue Rezepte werden beim Eintragen automatisch eingeordnet. Die Werte sind Schätzungen und nicht für medizinische Zwecke gedacht.
 
+## Als App auf dem Handy
+Home Assistant im Browser des Handys öffnen, am besten über die Adresse, die auch unterwegs funktioniert, und dort anmelden. Im Kochbuch unter Einstellungen > App und Home Assistant auf „Als App installieren“ tippen. Das Symbol entspricht dem gewählten Symbol und Design. Nach einem Wechsel die App vom Startbildschirm entfernen und neu installieren.
+
+Auf dem Handy blendet das Kochbuch die obere Leiste von Home Assistant aus. Am selben Ort lässt sie sich wieder anzeigen und das Menü von Home Assistant öffnen.
+
 ## Portionen und Reste
 Im Wochenplan auf die Portionen neben dem Gericht tippen und mit Minus und Plus ändern. Ab 4 Portionen erscheint an leeren Tagen ein Hinweis wie „2 übrig“, bis sechs Tage nach dem Kochtag. Ein Tipp darauf plant dort die übliche Zahl an Portionen als Rest ein. Übrig ist, was über die „Üblichen Portionen“ aus den Einstellungen hinausgeht. Wird das Gericht gelöscht, verschoben oder kleiner, passen sich die Reste an.
 
