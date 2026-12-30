@@ -24,6 +24,11 @@ Einstellungen > Import und Sicherung > „Aus KptnCook übernehmen“: Mit E-Mai
 ## Nährwerte und Kategorien
 Über „Jetzt ergänzen“ auf der Rezeptseite schätzt Claude für alle noch nicht eingeordneten Rezepte die Nährwerte und vergibt Kategorien. Dafür braucht es den Claude-Schlüssel. Neue Rezepte werden beim Eintragen automatisch eingeordnet. Die Werte sind Schätzungen und nicht für medizinische Zwecke gedacht.
 
+## Rezepte aus Videos
+Links zu Instagram, TikTok, YouTube und Facebook lassen sich wie jede andere Seite eintragen. Zuerst liest das Kochbuch die Bildunterschrift. Fehlen dort Zutaten oder Zubereitung, lädt es das Video kurz herunter, wandelt das Gesprochene in Text um und schaut sich 16 Standbilder an, höchstens die ersten 10 Minuten. Danach wird das Video gelöscht.
+
+Dafür braucht es eine Spracherkennung in Home Assistant, zum Beispiel Home Assistant Cloud, Google oder Whisper. Der Ton geht an diesen Dienst, Text und Standbilder gehen an Claude. Ohne Spracherkennung helfen nur die Standbilder. Private Beiträge kann das Kochbuch nicht öffnen.
+
 ## Als App auf dem Handy
 Home Assistant im Browser des Handys öffnen, am besten über die Adresse, die auch unterwegs funktioniert, und dort anmelden. Im Kochbuch unter Einstellungen > App und Home Assistant auf „Als App installieren“ tippen. Das Symbol entspricht dem gewählten Symbol und Design. Nach einem Wechsel die App vom Startbildschirm entfernen und neu installieren.
 

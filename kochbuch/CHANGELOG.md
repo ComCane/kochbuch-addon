@@ -1,5 +1,10 @@
 # Änderungen
 
+## 1.14.0
+- Videos: Steht die Zubereitung nicht im Text, hört und sieht sich das Kochbuch das Video an und schreibt die Schritte auf
+- Rezepte ohne Zubereitung bekommen dafür den Knopf „Aus dem Video holen“
+- Das Update dauert einmalig länger, weil ein Programm zum Lesen von Videos dazukommt
+
 ## 1.13.1
 - „Leere Tage füllen“ nimmt nur noch proteinreiche Hauptgerichte bis 800 kcal pro Portion und lässt sich rückgängig machen
 - Tage, an denen schon etwas geplant ist, bleiben dabei unverändert
