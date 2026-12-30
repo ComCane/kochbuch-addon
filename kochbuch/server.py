@@ -89,7 +89,7 @@ def export():
     return out
 
 
-# Die App GymBuddy darf Wochenplan und Nährwerte lesen, sonst nichts. Ihr interner Name folgt aus der Adresse ihres Repositorys.
+# Die App GymBuddy darf Wochenplan und Nährwerte lesen und Claude nach Nährwerten fragen, sonst nichts. Ihr interner Name folgt aus der Adresse ihres Repositorys.
 GYMBUDDY = "05e231ff-gymbuddy"
 
 
@@ -108,7 +108,7 @@ def for_gymbuddy():
         return {"kcal": n.get("kcal"), "eiweiss": n.get("protein"), "kh": n.get("carbs"), "fett": n.get("fat")}
 
     recipes = {r["id"]: r for r in data["recipes"]}
-    return {"rezepte": [{"id": k, "name": r.get("title"), **values(r)} for k, r in sorted(recipes.items(), key=lambda x: str(x[1].get("title")).lower())],
+    return {"claude": bool(option("claude_api_key")), "rezepte": [{"id": k, "name": r.get("title"), **values(r)} for k, r in sorted(recipes.items(), key=lambda x: str(x[1].get("title")).lower())],
             "plan": [{"id": p["id"], "tag": p.get("date"), "mahlzeit": p.get("slot"), "rezept": p.get("recipeId"), "gekocht": p.get("servings"), "rest": bool(p.get("of")),
                       "name": (recipes.get(p.get("recipeId")) or {}).get("title") or p.get("title"), **values(recipes.get(p.get("recipeId")))} for p in data["plan"]]}
 
@@ -437,7 +437,7 @@ def from_video(url, caption, categories):
 
 
 # ---------- Claude ----------
-def claude_json(content):
+def claude_json(content, unclear="Das Rezept ließ sich nicht vollständig auslesen. Versuch es noch einmal."):
     key = option("claude_api_key")
     if not key:
         raise Fail("Dafür braucht das Kochbuch einen Claude-API-Schlüssel. Trag ihn in Home Assistant in der Konfiguration dieses Add-ons ein.", code="no_key")
@@ -462,7 +462,7 @@ def claude_json(content):
     try:
         found = json.loads(text[text.index("{"):text.rindex("}") + 1])
     except ValueError:
-        raise Fail("Das Rezept ließ sich nicht vollständig auslesen. Versuch es noch einmal.")
+        raise Fail(unclear)
     return found
 
 
@@ -977,9 +977,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def run(self, action):
-        if self.command == "GET" and urllib.parse.urlsplit(self.path).path == "/api/gymbuddy" and (DEV or from_gymbuddy(self.client_address[0])):
-            return self.reply(for_gymbuddy())
-        if not DEV and self.client_address[0] != INGRESS:
+        shared = (self.command, urllib.parse.urlsplit(self.path).path) in (("GET", "/api/gymbuddy"), ("POST", "/api/gymbuddy/claude"))
+        if not DEV and self.client_address[0] != INGRESS and not (shared and from_gymbuddy(self.client_address[0])):
             self.close_connection = True
             return self.reply({"error": "Nur über Home Assistant erreichbar."}, 403)
         try:
@@ -1028,6 +1027,8 @@ class Handler(BaseHTTPRequestHandler):
         if m and os.path.isfile(os.path.join(HERE, "fonts", m[1])):
             with open(os.path.join(HERE, "fonts", m[1]), "rb") as f:
                 return self.reply(f.read(), kind="font/woff2", extra={"Cache-Control": "private, max-age=2592000"})
+        if path == "api/gymbuddy":
+            return self.reply(for_gymbuddy())
         if path == "api/changes":
             q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
             return self.reply(changes(int(q.get("since", ["0"])[0])))
@@ -1070,6 +1071,11 @@ class Handler(BaseHTTPRequestHandler):
             assert isinstance(body, dict)
         except (ValueError, AssertionError):
             raise Fail("Ungültige Anfrage")
+        if path == "api/gymbuddy/claude":  # Fotos und Beschreibungen von Mahlzeiten, der Schlüssel bleibt dabei hier
+            content = body.get("inhalt")
+            if not isinstance(content, list) or not 0 < len(content) <= 4:
+                raise Fail("Ungültige Anfrage")
+            return self.reply({"antwort": claude_json(content, "Das ließ sich nicht auswerten. Versuch es noch einmal.")})
         if path == "api/doc":
             return self.reply(write_doc(body.get("op"), body.get("path"), body.get("data")))
         if path == "api/import":

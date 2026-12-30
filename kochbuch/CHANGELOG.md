@@ -1,5 +1,8 @@
 # Änderungen
 
+## 1.16.0
+- GymBuddy kann Fotos von Mahlzeiten über den hier hinterlegten Claude-Schlüssel auswerten lassen. Der Schlüssel selbst bleibt in WhatsToCook
+
 ## 1.15.0
 - Die App GymBuddy kann Wochenplan und Nährwerte lesen und fragt dort, wie viele Portionen du gegessen hast. Ändern kann sie hier nichts
 
