@@ -1,5 +1,8 @@
 # Änderungen
 
+## 1.14.1
+- WhatsToCook als eigene App auf dem Handy gilt nur noch für die eigene Seite. Andere Apps von derselben Adresse lassen sich daneben installieren. Dafür die App einmal vom Startbildschirm entfernen und neu installieren
+
 ## 1.14.0
 - Videos: Steht die Zubereitung nicht im Text, hört und sieht sich das Kochbuch das Video an und schreibt die Schritte auf
 - Rezepte ohne Zubereitung bekommen dafür den Knopf „Aus dem Video holen“

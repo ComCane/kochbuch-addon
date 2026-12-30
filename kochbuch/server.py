@@ -980,7 +980,7 @@ class Handler(BaseHTTPRequestHandler):
                 raise Fail("Bitte die Installation in den Einstellungen des Kochbuchs starten.")
         if path == "app.webmanifest":
             icons = [{"src": "_blob/" + q[k], "sizes": "512x512", "type": "image/png", "purpose": v} for k, v in (("any", "any"), ("mask", "maskable"))]
-            return self.reply({"id": "/whatstocook", "name": "WhatsToCook", "short_name": "WhatsToCook", "lang": "de", "start_url": q["start"], "scope": "/", "display": "standalone",
+            return self.reply({"id": "/whatstocook", "name": "WhatsToCook", "short_name": "WhatsToCook", "lang": "de", "start_url": q["start"], "scope": q["start"], "display": "standalone",
                                "background_color": "#" + q["bg"], "theme_color": "#" + q["bg"], "icons": icons}, kind="application/manifest+json; charset=utf-8")
         with open(os.path.join(HERE, "app.html"), encoding="utf-8") as f:
             page = f.read()
