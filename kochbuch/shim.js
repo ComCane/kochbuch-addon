@@ -75,6 +75,19 @@
   bar();
   addEventListener("resize", bar);
   const start = () => { try { return "/" + host.location.pathname.split("/").filter(Boolean).join("/"); } catch { return ""; } };
+  let offer = null;
+  const askChrome = (href) => new Promise((done) => {
+    if (!host) return done(null);
+    const link = host.document.querySelector("link[rel=manifest]"), old = [link.getAttribute("href"), link.getAttribute("crossorigin")];
+    const end = (e) => { clearTimeout(wait); host.removeEventListener("beforeinstallprompt", got); if (!e) back(); done(e); };
+    const got = (e) => { e.preventDefault(); if (link.href === href) end(e); };
+    const back = () => { link.setAttribute("href", old[0]); old[1] == null ? link.removeAttribute("crossorigin") : link.setAttribute("crossorigin", old[1]); };
+    const wait = setTimeout(() => end(null), 4000);
+    host.addEventListener("beforeinstallprompt", got);
+    addEventListener("pagehide", back);
+    link.setAttribute("crossorigin", "use-credentials");
+    link.setAttribute("href", href);
+  });
   window.KB = {
     embedded: !!host,
     companion: /Home Assistant\//.test(navigator.userAgent),
@@ -82,9 +95,15 @@
     barShown: () => stored() === "show",
     menu: () => ask("toggle-menu"),
     asset: (blob) => caps.assets.upload(blob),
-    install: (any, mask, bg) => {
-      const q = new URLSearchParams({ start: /^\/[\w-]+$/.test(start()) ? start() : "/", any, mask, bg });
-      (host || window).location.href = new URL("app?" + q, location.href).href;
+    // Die Seite von Home Assistant bekommt kurz die App-Beschreibung des Kochbuchs, dann bietet Chrome es direkt an. Sonst hilft die eigene Seite.
+    install: async (any, mask, bg) => {
+      const q = new URLSearchParams({ start: /^(\/[\w-]{1,80}){1,4}$/.test(start()) ? start() : "/", any, mask, bg });
+      try { offer ??= await askChrome(new URL("app.webmanifest?" + q, location.href).href); } catch {}
+      if (!offer) return void ((host || window).location.href = new URL("app?" + q, location.href).href);
+      try { await offer.prompt(); } catch { return "again"; }
+      const { outcome } = await offer.userChoice;
+      offer = null;
+      return outcome;
     },
     import: (body, signal) => post("api/import", body, signal),
     kptncook: (body) => (body ? post("api/kptncook", body) : call("api/kptncook")),

@@ -1,5 +1,8 @@
 # Änderungen
 
+## 1.14.2
+- „Als App installieren“ startet die Installation direkt im Kochbuch, ohne Zwischenseite
+
 ## 1.14.1
 - WhatsToCook als eigene App auf dem Handy gilt nur noch für die eigene Seite. Andere Apps von derselben Adresse lassen sich daneben installieren. Dafür die App einmal vom Startbildschirm entfernen und neu installieren
 

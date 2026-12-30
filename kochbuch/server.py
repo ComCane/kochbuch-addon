@@ -975,7 +975,7 @@ class Handler(BaseHTTPRequestHandler):
     def install(self, path):
         """Seite und Beschreibung, mit denen der Browser das Kochbuch als eigene App ablegt. Gestartet wird die Seitenleisten-Adresse in Home Assistant."""
         q = {k: v[0] for k, v in urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).items()}
-        for key, form in {"start": r"/[\w-]{1,80}", "any": r"[0-9a-f]{20}\.png", "mask": r"[0-9a-f]{20}\.png", "bg": r"[0-9a-f]{6}"}.items():
+        for key, form in {"start": r"/|(/[\w-]{1,80}){1,4}", "any": r"[0-9a-f]{20}\.png", "mask": r"[0-9a-f]{20}\.png", "bg": r"[0-9a-f]{6}"}.items():
             if not re.fullmatch(form, q.get(key, "")):
                 raise Fail("Bitte die Installation in den Einstellungen des Kochbuchs starten.")
         if path == "app.webmanifest":
