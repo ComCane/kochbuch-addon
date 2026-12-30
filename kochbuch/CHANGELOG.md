@@ -1,5 +1,11 @@
 # Änderungen
 
+## 1.13.0
+- Die Wochenübersicht passt sich der Bildschirmhöhe an, sodass alle sieben Tage auf eine Seite passen
+- Zurück zur aktuellen Woche: kleiner Knopf „Heute“ neben dem Datum
+- Zum Ändern eines Eintrags auf die Portionen tippen, der Stift steht jetzt neben Minus und Plus
+- Der Name rutscht auf schmalen Handys nicht mehr unter das Symbol
+
 ## 1.12.0
 - Auf dem Handy verschwindet die obere Leiste von Home Assistant. In den Einstellungen lässt sie sich wieder anzeigen
 - Kochbuch als eigene App mit eigenem Symbol auf den Startbildschirm legen, über den Browser des Handys
