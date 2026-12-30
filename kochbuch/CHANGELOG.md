@@ -1,5 +1,10 @@
 # Änderungen
 
+## 1.13.1
+- „Leere Tage füllen“ nimmt nur noch proteinreiche Hauptgerichte bis 800 kcal pro Portion und lässt sich rückgängig machen
+- Tage, an denen schon etwas geplant ist, bleiben dabei unverändert
+- Die Wochenauswahl liegt beim Einkauf auf derselben Höhe wie in der Woche
+
 ## 1.13.0
 - Die Wochenübersicht passt sich der Bildschirmhöhe an, sodass alle sieben Tage auf eine Seite passen
 - Zurück zur aktuellen Woche: kleiner Knopf „Heute“ neben dem Datum
