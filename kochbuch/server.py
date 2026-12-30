@@ -89,6 +89,30 @@ def export():
     return out
 
 
+# Die App GymBuddy darf Wochenplan und Nährwerte lesen, sonst nichts. Ihr interner Name folgt aus der Adresse ihres Repositorys.
+GYMBUDDY = "05e231ff-gymbuddy"
+
+
+def from_gymbuddy(address):
+    try:
+        return address in socket.gethostbyname_ex(GYMBUDDY)[2]
+    except OSError:
+        return False
+
+
+def for_gymbuddy():
+    data = export()
+
+    def values(r):
+        n = (r or {}).get("nutrition") or {}
+        return {"kcal": n.get("kcal"), "eiweiss": n.get("protein"), "kh": n.get("carbs"), "fett": n.get("fat")}
+
+    recipes = {r["id"]: r for r in data["recipes"]}
+    return {"rezepte": [{"id": k, "name": r.get("title"), **values(r)} for k, r in sorted(recipes.items(), key=lambda x: str(x[1].get("title")).lower())],
+            "plan": [{"id": p["id"], "tag": p.get("date"), "mahlzeit": p.get("slot"), "rezept": p.get("recipeId"), "gekocht": p.get("servings"), "rest": bool(p.get("of")),
+                      "name": (recipes.get(p.get("recipeId")) or {}).get("title") or p.get("title"), **values(recipes.get(p.get("recipeId")))} for p in data["plan"]]}
+
+
 def image_type(raw):
     if raw[:3] == b"\xff\xd8\xff":
         return "image/jpeg"
@@ -953,6 +977,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def run(self, action):
+        if self.command == "GET" and urllib.parse.urlsplit(self.path).path == "/api/gymbuddy" and (DEV or from_gymbuddy(self.client_address[0])):
+            return self.reply(for_gymbuddy())
         if not DEV and self.client_address[0] != INGRESS:
             self.close_connection = True
             return self.reply({"error": "Nur über Home Assistant erreichbar."}, 403)

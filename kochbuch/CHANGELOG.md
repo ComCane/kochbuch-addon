@@ -1,5 +1,8 @@
 # Änderungen
 
+## 1.15.0
+- Die App GymBuddy kann Wochenplan und Nährwerte lesen und fragt dort, wie viele Portionen du gegessen hast. Ändern kann sie hier nichts
+
 ## 1.14.2
 - „Als App installieren“ startet die Installation direkt im Kochbuch, ohne Zwischenseite
 
