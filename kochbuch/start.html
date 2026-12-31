@@ -28,6 +28,14 @@ button{display:block;width:100%;min-height:52px;margin-top:10px;border:0;border-
     if (!$("icon").hidden) $("icon").src = look.icon;
   };
   paint();
+  // Das Startbild von Android sitzt in der Mitte des ganzen Bildschirms, diese Seite beginnt erst unter der Statusleiste.
+  // Der Versatz wird ausgeglichen, damit das Symbol beim Wechsel nicht springt. Unten: Gestenleiste etwa 14, Tastenleiste 48 Punkte.
+  const align = () => {
+    const bars = screen.height - innerHeight, shift = bars > 0 && bars < 140 && screen.height > screen.width ? (bars > 70 ? 48 : 14) - bars / 2 : 0;
+    $("icon").style.transform = `translateY(${shift}px)`;
+  };
+  align();
+  addEventListener("resize", align);
   addEventListener("storage", (e) => { if (e.key === "kb-start" && e.newValue) paint(); });
 
   let fresh = null;
