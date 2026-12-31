@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><title>WhatsToCook</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+#cover{position:fixed;inset:0;z-index:1;display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;font:18px/1.5 system-ui,sans-serif;transition:opacity .18s}
+#cover.away{opacity:0;pointer-events:none}#cover img{width:148px;height:148px}#msg{max-width:320px}[hidden]{display:none!important}
+button{display:block;width:100%;min-height:52px;margin-top:10px;border:0;border-radius:99px;font:600 17px system-ui,sans-serif;background:#2b2a33;color:#fff}.dark button{background:#f4f0f6;color:#1d1b22}
+</style></head><body><div id="cover"><img id="icon" alt=""><div id="msg" role="status" hidden><p>Home Assistant ist gerade nicht erreichbar.</p><button id="again">Nochmal versuchen</button><button id="home">Über Home Assistant öffnen</button></div></div>
+<script>
+// Startseite für das Handy: öffnet das Kochbuch mit der Anmeldung, die Home Assistant in diesem Browser gespeichert hat.
+// Die Anmeldung wird nur gelesen und geht ausschließlich an dieselbe Adresse. Bei jedem Problem öffnet sich Home Assistant wie gewohnt.
+(() => {
+  const $ = (id) => document.getElementById(id), path = location.pathname;
+  const read = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
+  const log = (error) => { try { localStorage.setItem("kb-start-log", JSON.stringify({ at: Date.now(), ms: Math.round(performance.now()), error })); } catch {} };
+  let left = false;
+  const home = (why) => { if (left) return; left = true; if (why) log(why); location.replace(path + "?ha"); };
+  if (!matchMedia("(display-mode: standalone)").matches && !navigator.standalone) return home();
+  if (!read("kb-start")) return home();
+
+  const paint = () => {
+    const mode = localStorage.getItem("kb-mode"), dark = mode ? mode === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    const look = read("kb-start")?.[dark ? "dark" : "light"] || {}, bg = /^[0-9a-f]{6}$/.test(look.bg) ? "#" + look.bg : dark ? "#1d1b22" : "#ffffff";
+    document.documentElement.className = dark ? "dark" : "";
+    document.body.style.color = dark ? "#f4f0f6" : "#2b2a33";
+    $("cover").style.background = document.body.style.background = document.querySelector("meta[name=theme-color]").content = bg;
+    $("icon").hidden = !/^data:image\/png;base64,/.test(look.icon);
+    if (!$("icon").hidden) $("icon").src = look.icon;
+  };
+  paint();
+  addEventListener("storage", (e) => { if (e.key === "kb-start" && e.newValue) paint(); });
+
+  let fresh = null;
+  const offline = (text) => Object.assign(Error(text), { offline: true });
+  const token = async () => {
+    const t = read("hassTokens"), soon = Date.now() + 60000;
+    if (!t?.refresh_token) throw Error("In diesem Browser ist keine Anmeldung gespeichert");
+    if (t.access_token && t.expires > soon) return t.access_token;
+    if (fresh?.until > soon) return fresh.token;
+    const body = new URLSearchParams({ grant_type: "refresh_token", refresh_token: t.refresh_token });
+    if (t.clientId) body.set("client_id", t.clientId);
+    const r = await fetch("/auth/token", { method: "POST", body, redirect: "error" }).catch(() => { throw offline("Keine Verbindung"); });
+    if (!r.ok) throw r.status >= 500 ? offline("Keine Verbindung") : Error("Home Assistant hat die Anmeldung abgelehnt");
+    const j = await r.json();
+    fresh = { token: j.access_token, until: Date.now() + j.expires_in * 1000 };
+    return fresh.token;
+  };
+  // Kurze Verbindung zu Home Assistant: anmelden, Fragen stellen, schließen
+  const talk = async (asks) => {
+    const access_token = await token();
+    return new Promise((done, fail) => {
+      const ws = new WebSocket(location.origin.replace(/^http/, "ws") + "/api/websocket"), got = [];
+      const end = (f, x) => { clearTimeout(wait); ws.onclose = ws.onerror = ws.onmessage = null; ws.close(); f(x); };
+      const wait = setTimeout(() => end(fail, offline("Keine Antwort")), 10000);
+      ws.onclose = ws.onerror = () => end(fail, offline("Keine Verbindung"));
+      ws.onmessage = (e) => {
+        for (const m of [].concat(JSON.parse(e.data))) {
+          if (m.type === "auth_required") ws.send(JSON.stringify({ type: "auth", access_token }));
+          else if (m.type === "auth_invalid") return end(fail, Error("Home Assistant hat die Anmeldung abgelehnt"));
+          else if (m.type === "auth_ok") asks.forEach((a, i) => ws.send(JSON.stringify({ id: i + 1, ...a })));
+          else if (m.type === "result") {
+            if (!m.success) return end(fail, Error("Home Assistant gibt das Kochbuch nicht frei"));
+            got[m.id - 1] = m.result;
+            if (Object.keys(got).length === asks.length) return end(done, got);
+          }
+        }
+      };
+    });
+  };
+  const slug = path.split("/").filter(Boolean).pop();
+  const session = { type: "supervisor/ingress/session", slug };
+  const allow = (s) => {
+    if (!/^[\w-]+$/.test(s?.session)) throw Error("Unerwartete Antwort");
+    document.cookie = `ingress_session=${s.session};path=/api/hassio_ingress/;SameSite=Strict${location.protocol === "https:" ? ";Secure" : ""}`;
+  };
+
+  let running = null, pause = 0, hiddenAt = 0, open = false;
+  const show = () => { if (open || left) return; open = true; clearTimeout(limit); log(""); $("cover").classList.add("away"); setTimeout(() => { $("cover").hidden = true; }, 220); };
+  // Das Kochbuch meldet sich, wenn es gezeichnet ist und wenn seine Sitzung abgelaufen ist
+  const renew = () => {
+    if (!running && Date.now() < pause) return Promise.resolve(false);
+    return (running ??= talk([session]).then(([s]) => { allow(s); return true; }).catch(() => { pause = Date.now() + 30000; return false; }).finally(() => { running = null; }));
+  };
+  window.kochbuch = { ready: show, renew };
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) hiddenAt = Date.now();
+    else if (open && hiddenAt && Date.now() - hiddenAt > 600000) renew();
+  });
+
+  const limit = setTimeout(() => home("Hat zu lange gedauert"), 15000);
+  const stuck = () => { clearTimeout(limit); log("Home Assistant war nicht erreichbar"); $("msg").hidden = false; addEventListener("online", () => location.reload()); };
+  $("again").onclick = () => location.reload();
+  $("home").onclick = () => home();
+  talk([{ type: "supervisor/ingress/info", slug }, session]).then(([info, s]) => {
+    if (left) return;
+    if (!/^\/api\/hassio_ingress\/[\w-]+\/$/.test(info?.ingress_url)) throw Error("Unerwartete Antwort");
+    allow(s);
+    const f = document.createElement("iframe");
+    f.title = "WhatsToCook"; f.allow = "fullscreen";
+    f.onload = () => {
+      let there = false;
+      try { there = !!f.contentWindow.KB; } catch {}
+      if (!open && !there) return home("Das Kochbuch hat nicht geantwortet");
+      setTimeout(show, 3000);
+    };
+    f.src = info.ingress_url;
+    document.body.append(f);
+  }).catch((e) => (e.offline ? stuck() : home(e.message)));
+})();
+</script></body></html>

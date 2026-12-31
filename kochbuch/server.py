@@ -3,7 +3,7 @@
 Speichert alles unter /data (SQLite und Bilder) und ist nur über den
 Ingress von Home Assistant erreichbar, der die Anmeldung übernimmt.
 """
-import array, base64, datetime, gzip, html, io, ipaddress, json, os, re, secrets, shutil, socket, sqlite3, subprocess, tempfile, threading, time, wave
+import array, base64, datetime, gzip, hashlib, html, io, ipaddress, json, os, re, secrets, shutil, socket, sqlite3, subprocess, tempfile, threading, time, wave
 from concurrent.futures import ThreadPoolExecutor
 import urllib.error, urllib.parse, urllib.request
 from html.parser import HTMLParser
@@ -1088,9 +1088,30 @@ class Handler(BaseHTTPRequestHandler):
             page = page.replace("{{" + k + "}}", q[k])
         return self.reply(page.encode(), kind="text/html; charset=utf-8")
 
+    def worker(self):
+        """Skript, das der Browser behält: Es legt die Startseite unter die Seitenleisten-Adresse des Kochbuchs. Alle anderen Adressen von Home Assistant bleiben unberührt."""
+        start = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).get("start", [""])[0]
+        if not re.fullmatch(r"(/[\w-]{1,80}){1,4}", start, re.A):
+            raise Fail("Diese Adresse passt nicht.")
+        with open(os.path.join(HERE, "start.html"), encoding="utf-8") as f:
+            page = f.read()
+        script = base64.b64encode(hashlib.sha256(re.search(r"<script>(.*?)</script>", page, re.S)[1].encode()).digest()).decode()
+        # Die Startseite darf nur mit Home Assistant selbst sprechen und nur dieses eine Skript ausführen
+        rules = f"default-src 'none'; script-src 'sha256-{script}'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'"
+        heads = {"Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": rules, "Referrer-Policy": "same-origin"}
+        code = f"""const PAGE = {json.dumps(page)}, HEADS = {json.dumps(heads)}, START = {json.dumps(start)};
+addEventListener("fetch", (e) => {{
+  const u = new URL(e.request.url);
+  if (e.request.mode === "navigate" && e.request.method === "GET" && u.origin === location.origin && u.pathname === START && !u.search) e.respondWith(new Response(PAGE, {{ headers: HEADS }}));
+}});
+"""
+        return self.reply(code.encode(), kind="text/javascript; charset=utf-8", extra={"Service-Worker-Allowed": start})
+
     def get(self, path):
         if path in ("app", "app.webmanifest"):
             return self.install(path)
+        if path == "sw.js":
+            return self.worker()
         if path == "":
             with open(os.path.join(HERE, "index.html"), encoding="utf-8") as f:
                 page = f.read().replace("</title>", '</title><script src="shim.js"></script>', 1)

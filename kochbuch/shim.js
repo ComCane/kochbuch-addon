@@ -1,7 +1,10 @@
 // Stellt der Kochbuch-Seite Datenbank, Bilder, Import und Listen des Add-ons bereit.
 (() => {
-  const call = async (path, options = {}) => {
+  // Eigene Startseite auf dem Handy (start.html): zeigt das Kochbuch ohne die Seite von Home Assistant
+  const shell = (() => { try { return window.parent !== window ? window.parent.kochbuch : null; } catch { return null; } })();
+  const call = async (path, options = {}, again) => {
     const r = await fetch(path, options);
+    if (r.status === 401 && shell && !again && (await shell.renew())) return call(path, options, true);
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw { code: j.code || "unavailable", message: j.error || "Home Assistant antwortet gerade nicht." };
     return j;
@@ -18,6 +21,7 @@
       const fresh = !ready || j.docs.length;
       rev = j.rev; ready = true;
       if (fresh) for (const f of [...subs]) f();
+      if (shell) requestAnimationFrame(() => setTimeout(shell.ready));
     } finally { running = null; }
   })());
   const tick = () => { if (!document.hidden) poll().catch(() => {}); };
@@ -75,6 +79,28 @@
   bar();
   addEventListener("resize", bar);
   const start = () => { try { return "/" + host.location.pathname.split("/").filter(Boolean).join("/"); } catch { return ""; } };
+  const own = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
+  const companion = /Home Assistant\//.test(navigator.userAgent);
+  const place = () => (/^(\/[\w-]{1,80}){0,3}\/[0-9a-z]+_[\w-]{1,80}$/.test(start()) ? start() : "");
+  const direct = {
+    can: !!host && !companion && "serviceWorker" in navigator && !!place(),
+    inside: !!shell,
+    on: () => !!own("kb-start"),
+    key: () => own("kb-start")?.key,
+    log: () => own("kb-start-log"),
+    signedIn: () => { try { return !!localStorage.getItem("hassTokens"); } catch { return false; } },
+    // look: Symbol und Hintergrund für hell und dunkel. Das Skript wird bei jedem Start aufgefrischt.
+    set: async (look) => {
+      await navigator.serviceWorker.register("sw.js?start=" + encodeURIComponent(place()), { scope: place() });
+      if (look) localStorage.setItem("kb-start", JSON.stringify(look));
+    },
+    off: async () => {
+      localStorage.removeItem("kb-start"); localStorage.removeItem("kb-start-log");
+      for (const r of await navigator.serviceWorker.getRegistrations()) if (r.scope === location.origin + place()) await r.unregister();
+    },
+  };
+  // „Menü öffnen“ aus der eigenen Startseite: erst Home Assistant laden, dann dort das Menü aufklappen
+  try { if (host && !shell && sessionStorage.getItem("kb-menu")) { sessionStorage.removeItem("kb-menu"); setTimeout(() => ask("toggle-menu"), 400); } } catch {}
   let offer = null;
   const askChrome = (href) => new Promise((done) => {
     if (!host) return done(null);
@@ -90,10 +116,14 @@
   });
   window.KB = {
     embedded: !!host,
-    companion: /Home Assistant\//.test(navigator.userAgent),
+    companion, direct,
     bar: (show) => { try { localStorage.setItem("kb-bar", show ? "show" : ""); } catch {} bar(); },
     barShown: () => stored() === "show",
-    menu: () => ask("toggle-menu"),
+    menu: () => {
+      if (!shell) return ask("toggle-menu");
+      try { sessionStorage.setItem("kb-menu", "1"); } catch {}
+      host.location.href = start() + "?ha";
+    },
     asset: (blob) => caps.assets.upload(blob),
     // Die Seite von Home Assistant bekommt kurz die App-Beschreibung des Kochbuchs, dann bietet Chrome es direkt an. Sonst hilft die eigene Seite.
     install: async (any, mask, bg) => {

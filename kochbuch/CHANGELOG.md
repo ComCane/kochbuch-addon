@@ -1,5 +1,8 @@
 # Änderungen
 
+## 1.18.0
+- Direktstart (Versuch): Die installierte App öffnet das Kochbuch ohne den Ladebildschirm von Home Assistant. Einschalten unter Einstellungen > App und Home Assistant, gilt nur für das jeweilige Gerät. Klappt etwas nicht, startet die App wie bisher über Home Assistant
+
 ## 1.17.1
 - Fotos: eigene Knöpfe für Kamera und Galerie, weil Chrome seit Android 14 die Kamera nicht mehr von selbst anbietet
 

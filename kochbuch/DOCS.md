@@ -37,6 +37,13 @@ Bei Videos prüft Claude das Titelbild und 16 Standbilder und schlägt bis zu dr
 ## Als App auf dem Handy
 Home Assistant im Browser des Handys öffnen, am besten über die Adresse, die auch unterwegs funktioniert, und dort anmelden. Im Kochbuch unter Einstellungen > App und Home Assistant auf „Als App installieren“ tippen. Das Symbol entspricht dem gewählten Symbol und Design. Nach einem Wechsel die App vom Startbildschirm entfernen und neu installieren.
 
+### Direktstart (Versuch)
+Beim Start zeigt Home Assistant kurz sein eigenes Logo. Mit „Direktstart“ unter Einstellungen > App und Home Assistant öffnet die installierte App das Kochbuch ohne diesen Umweg. Der Schalter gilt nur für das jeweilige Gerät und braucht eine https-Adresse.
+
+- Der Browser speichert dafür eine kleine Startseite unter der Seitenleisten-Adresse des Kochbuchs. Alle anderen Seiten von Home Assistant bleiben unverändert, und im normalen Browser-Tab öffnet sich weiter Home Assistant.
+- Die Startseite liest die Anmeldung, die Home Assistant in diesem Browser gespeichert hat („Angemeldet bleiben“), und holt damit den Zugang zum Kochbuch. Sie ändert die Anmeldung nicht und kann nur mit der eigenen Home-Assistant-Adresse sprechen.
+- Home Assistant sieht diesen Weg nicht offiziell vor. Klappt er nicht, zum Beispiel nach einem Update, startet die App über Home Assistant. Der Grund steht dann unter dem Schalter.
+
 Auf dem Handy blendet das Kochbuch die obere Leiste von Home Assistant aus. Am selben Ort lässt sie sich wieder anzeigen und das Menü von Home Assistant öffnen.
 
 ## Portionen und Reste
