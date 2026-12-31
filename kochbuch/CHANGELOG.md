@@ -1,5 +1,8 @@
 # Änderungen
 
+## 1.17.1
+- Fotos: eigene Knöpfe für Kamera und Galerie, weil Chrome seit Android 14 die Kamera nicht mehr von selbst anbietet
+
 ## 1.17.0
 - Bilder aus Videos: Claude sucht Bilder, die das fertige Gericht zeigen, beim Anlegen stehen bis zu drei zur Auswahl
 - Abfotografierte Rezepte: Ist auf der Seite ein Foto vom Gericht, wird es als Rezeptbild ausgeschnitten
