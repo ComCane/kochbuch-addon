@@ -1,5 +1,10 @@
 # Änderungen
 
+## 1.17.0
+- Bilder aus Videos: Claude sucht Bilder, die das fertige Gericht zeigen, beim Anlegen stehen bis zu drei zur Auswahl
+- Abfotografierte Rezepte: Ist auf der Seite ein Foto vom Gericht, wird es als Rezeptbild ausgeschnitten
+- Bildausschnitt mit dem Finger verschieben und vergrößern, jederzeit über das Bildsymbol im Rezept
+
 ## 1.16.0
 - GymBuddy kann Fotos von Mahlzeiten über den hier hinterlegten Claude-Schlüssel auswerten lassen. Der Schlüssel selbst bleibt in WhatsToCook
 

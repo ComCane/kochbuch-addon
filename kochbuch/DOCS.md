@@ -29,6 +29,11 @@ Links zu Instagram, TikTok, YouTube und Facebook lassen sich wie jede andere Sei
 
 Dafür braucht es eine Spracherkennung in Home Assistant, zum Beispiel Home Assistant Cloud, Google oder Whisper. Der Ton geht an diesen Dienst, Text und Standbilder gehen an Claude. Ohne Spracherkennung helfen nur die Standbilder. Private Beiträge kann das Kochbuch nicht öffnen.
 
+## Bilder
+Bei Videos prüft Claude das Titelbild und 16 Standbilder und schlägt bis zu drei vor, auf denen das fertige Gericht zu sehen ist. Ist keines sicher dabei, bleibt das Rezept ohne Bild, bis jemand eines auswählt. Bei abfotografierten Seiten wird das Foto des Gerichts ausgeschnitten.
+
+Über das Bildsymbol im Rezept lässt sich das Bild wechseln, mit einem Finger verschieben und mit zwei Fingern oder dem Regler vergrößern. Bei älteren Rezepten mit Link zu einem Video gibt es dort „Bilder aus dem Video holen“.
+
 ## Als App auf dem Handy
 Home Assistant im Browser des Handys öffnen, am besten über die Adresse, die auch unterwegs funktioniert, und dort anmelden. Im Kochbuch unter Einstellungen > App und Home Assistant auf „Als App installieren“ tippen. Das Symbol entspricht dem gewählten Symbol und Design. Nach einem Wechsel die App vom Startbildschirm entfernen und neu installieren.
 
