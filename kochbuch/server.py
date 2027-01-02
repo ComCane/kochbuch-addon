@@ -110,6 +110,7 @@ def for_gymbuddy():
     recipes = {r["id"]: r for r in data["recipes"]}
     return {"claude": bool(option("claude_api_key")), "rezepte": [{"id": k, "name": r.get("title"), **values(r)} for k, r in sorted(recipes.items(), key=lambda x: str(x[1].get("title")).lower())],
             "plan": [{"id": p["id"], "tag": p.get("date"), "mahlzeit": p.get("slot"), "rezept": p.get("recipeId"), "gekocht": p.get("servings"), "rest": bool(p.get("of")),
+                      "fuer": [str(w) for w in p.get("who") or []],  # Kennungen aus Home Assistant, leer heißt für alle
                       "name": (recipes.get(p.get("recipeId")) or {}).get("title") or p.get("title"), **values(recipes.get(p.get("recipeId")))} for p in data["plan"]]}
 
 
@@ -954,7 +955,7 @@ def notifiers(user=None):
     """Handys mit der Home-Assistant-App. Pro Person zählt nur das Handy, das sie gerade benutzt."""
     services = next((d["services"] for d in ha("/services") if d.get("domain") == "notify"), {})
     phones = [{"id": k, "name": k.removeprefix("mobile_app_").replace("_", " ").title(), "person": ""} for k in sorted(services) if k.startswith("mobile_app_")]
-    known, me = {p["id"]: p for p in phones}, {"id": "", "name": ""}
+    known, me, people = {p["id"]: p for p in phones}, {"id": "", "name": ""}, []
     try:
         states = {e["entity_id"]: e for e in ha("/states")}
     except Fail:
@@ -969,9 +970,11 @@ def notifiers(user=None):
         phone = "mobile_app_" + own[-1].split(".")[-1] if own else ""
         if phone:
             known[phone]["person"] = name
+            if a.get("user_id"):  # für diese Personen lässt sich der Wochenplan getrennt führen
+                people.append({"id": str(a["user_id"]), "name": name})
         if user and a.get("user_id") == user:
             me = {"id": phone, "name": name}
-    return {"phones": phones, "me": me}
+    return {"phones": phones, "me": me, "people": sorted(people, key=lambda p: p["name"].lower())}
 
 
 def ring(key, target, title, message):

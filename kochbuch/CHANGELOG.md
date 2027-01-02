@@ -1,5 +1,12 @@
 # Änderungen
 
+## 1.21.0
+- Wochenplan für alle oder einzelne Personen: Unten in der Woche lässt sich zwischen „Beide“ und den Personen aus Home Assistant wechseln. Die Ansicht einer Person zeigt alles, was sie isst, also Gemeinsames und Eigenes
+- Gerichte nur für eine Person tragen ein kleines Zeichen mit ihrem Anfangsbuchstaben. Für wen ein Gericht ist, lässt sich beim Eintragen und Ändern wählen
+- Einkauf: Gibt es in der Woche Gerichte nur für eine Person, lässt sich auch die Liste danach umschalten
+- GymBuddy bekommt zu jedem Gericht mit, für wen es geplant ist
+- Zwischen Rezepte, Woche und Einkauf lässt sich jetzt wischen
+
 ## 1.20.0
 - Rezepte: Neben den Kategorien lässt sich zwischen zwei Rezepten nebeneinander und einem pro Zeile wechseln. Jedes Gerät merkt sich seine Ansicht
 - Rezepte: Auch auf schmaleren Handys passen jetzt zwei Rezepte nebeneinander
