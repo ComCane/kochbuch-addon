@@ -1,5 +1,9 @@
 # Änderungen
 
+## 1.19.1
+- Kochansicht: Steht eine Zutat mehrfach im Rezept, zum Beispiel im Teig und in der Soße, zeigt jeder Schritt nur noch die passende
+- Kochansicht: Zutaten mit Zusatz wie „Paprikapulver, edelsüß“ oder „Frischkäse light“ werden jetzt auch erkannt
+
 ## 1.19.0
 - Hinweise liegen auf dem Handy jetzt genau über der unteren Leiste und verdecken nichts anderes mehr. Antippen schließt sie
 - Neues Rezept: Während ein Rezept gelesen wird, zeigt das Fenster einen dampfenden Topf und einen Knopf zum Abbrechen

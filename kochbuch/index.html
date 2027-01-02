@@ -506,8 +506,25 @@ function ownPhone(){const l=phoneList(),last=store('kb-notify'),me=NOTI?.me||{};
 
 /* ---------- Kochmodus ---------- */
 let cook=null,wake=null;
-const stepIngredients=(r,t)=>{const w=t.toLowerCase().split(/[^a-zäöüß]+/).filter(Boolean).map(word);return arr(r.ingredients).filter(i=>{const k=word(String(i?.name||'').split(/\s+(?:in|aus|mit|für|zum)\s+/)[0].split(/\s+/).at(-1)||'');return k.length>1&&w.some(x=>x===k||(k.length>3&&(x.startsWith(k)||x.endsWith(k)||(x.length>4&&k.endsWith(x)))))})};
-function drawCook(){const r=cook&&R.get(cook.id);if(!r)return closeCook();const l=arr(r.steps),i=cook.i=Math.min(cook.i,l.length-1),t=String(l[i]),f=cook.n/(num(r.servings)||1),amt=x=>qty(num(x.amount)==null?null:num(x.amount)*f,x.unit),use=stepIngredients(r,t),tip=arr(r.tips).length===l.length?r.tips[i]:null;
+/* Kochansicht: welche Zutaten zu welchem Schritt gehören. Erst über die Wörter im Text, dann über die Zwischentitel:
+   Steht eine Zutat in mehreren Gruppen (Magerquark im Teig und in der Soße), zählt die Gruppe, die zum Schritt passt. */
+const VAGUE=/^(sauce|creme|crème|glasur|pulver|mix|alternative|aroma|gewürz|drink)$/,KIND=/^(käse|nudel|reis|salat|essig|brot)$/,EXTRA=/^(light|leicht|natur|natural|bio|wahl|provence)$/i;
+// Die Wörter, an denen eine Zutat im Text zu erkennen ist: „Paprikapulver, edelsüß“ → Paprikapulver, „Feta Käse“ → Feta oder Käse, „Chilisauce (Sriracha)“ → auch Sriracha
+const nouns=n=>[...String(n||'').replace(/\(.*?\)/g,'').split(/,|\s(?:in|im|aus|mit|für|zum|zur|nach|der)\s/)[0].split(/\s+(?:oder|und)\s+|\s*[\/&+]\s*/),...(String(n||'').match(/\(\p{Lu}\p{L}{3,}\)/gu)||[]).map(x=>x.slice(1,-1))].flatMap(part=>{
+ const all=part.split(/[\s-]+/).filter(Boolean),l=all.filter(x=>/^\p{Lu}/u.test(x)&&!EXTRA.test(x)),k=(l.length?l:all).map(word),z=k.at(-1);if(!z)return[];return k.length>1&&VAGUE.test(z)?[k.at(-2)]:k.length>1&&KIND.test(z)?[z,k.at(-2)]:[z]}).filter(k=>k.length>1);
+const wordsOf=t=>String(t).toLowerCase().split(/[^\p{L}]+/u).filter(Boolean).map(word);
+// 3 = genau, 2 = im Text genauer (Salzwasser), 1 = im Text allgemeiner (Quark statt Magerquark)
+const fits=(x,k)=>x===k?3:k.length<4?0:x.startsWith(k)||x.endsWith(k)?2:x.length>4&&k.endsWith(x)?1:0;
+function stepUses(r){const ing=arr(r.ingredients).filter(i=>i?.name).map((i,n)=>({i,n,g:i.group||'',k:nouns(i.name)})),used=new Set,groups=new Map([...new Set(ing.map(a=>a.g))].map(g=>[g,g?g.split(/[\s-]+/).filter(x=>x.length>3&&/^\p{Lu}/u.test(x)&&!/^(Zum|Zur|Außerdem)$/.test(x)).map(word):[]]));let last=null;
+ return arr(r.steps).map(t=>{const w=[...new Set(wordsOf(t))],on=new Map(ing.map(a=>[a,new Set]));
+  for(const x of w){const f=ing.map(a=>[a,Math.max(0,...a.k.map(k=>fits(x,k)))]),exact=f.some(([,v])=>v===3);for(const[a,v]of f)if(v&&!(exact&&v===2))on.get(a).add(x)}
+  const hit=ing.filter(a=>on.get(a).size),score=g=>new Set(hit.filter(a=>a.g===g).map(a=>a.k[0])).size+(groups.get(g).some(k=>w.some(x=>fits(x,k)>1||x.length>3&&x.slice(0,4)===k.slice(0,4)))?3:0);
+  const best=(l,f)=>{const m=Math.max(...l.map(f));return l.filter(a=>f(a)===m)};
+  const keep=hit.filter(a=>{let l=hit.filter(b=>b===a||b.g!==a.g&&[...on.get(a)].some(x=>on.get(b).has(x)));if(l.length<2)return true;
+   l=best(l,b=>score(b.g));if(new Set(l.map(b=>b.g)).size>1)l=best(l,b=>used.has(b.n)?0:1);if(new Set(l.map(b=>b.g)).size>1)l=best(l,b=>b.g===last?1:0);return l.some(b=>b.g===a.g)});
+  for(const a of keep)used.add(a.n);if(hit.length||[...groups.keys()].some(g=>score(g)>2)){const l=best([...groups.keys()],score);last=l.length===1?l[0]:last}
+  return keep.map(a=>a.i)})}
+function drawCook(){const r=cook&&R.get(cook.id);if(!r)return closeCook();const l=arr(r.steps),i=cook.i=Math.min(cook.i,l.length-1),t=String(l[i]),f=cook.n/(num(r.servings)||1),amt=x=>qty(num(x.amount)==null?null:num(x.amount)*f,x.unit),use=stepUses(r)[i]||[],tip=arr(r.tips).length===l.length?r.tips[i]:null;
  $('#cook').innerHTML=`<div class="bar"><h2>${esc(r.title)}</h2><button class="ib" data-a="cclose" aria-label="Kochmodus schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
  <div class="prog" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="${l.length}" aria-valuenow="${i+1}">${l.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>
  <div class="cbody" id="cbody"><p class="hint">Schritt ${i+1} von ${l.length}</p><p class="big" style="font-size:${t.length>320?'clamp(20px,5vw,30px)':t.length>160?'clamp(23px,6vw,38px)':'clamp(28px,7.6vw,52px)'}">${esc(t)}</p>
