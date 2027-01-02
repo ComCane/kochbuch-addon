@@ -3,7 +3,7 @@
 Speichert alles unter /data (SQLite und Bilder) und ist nur über den
 Ingress von Home Assistant erreichbar, der die Anmeldung übernimmt.
 """
-import array, base64, datetime, gzip, hashlib, html, io, ipaddress, json, os, re, secrets, shutil, socket, sqlite3, subprocess, tempfile, threading, time, wave
+import array, base64, datetime, functools, gzip, hashlib, html, io, ipaddress, json, os, re, secrets, shutil, socket, sqlite3, subprocess, tempfile, threading, time, wave
 from concurrent.futures import ThreadPoolExecutor
 import urllib.error, urllib.parse, urllib.request
 from html.parser import HTMLParser
@@ -628,6 +628,36 @@ def import_recipe(body):
     return found
 
 
+# ---------- Silbentrennung ----------
+@functools.lru_cache(maxsize=1)
+def hyphen_patterns():
+    """Trennmuster der Deutschsprachigen Trennmustermannschaft (neue Rechtschreibung), Verfahren nach Liang."""
+    out = {}
+    with gzip.open(os.path.join(HERE, "trennung", "de.txt.gz"), "rt", encoding="utf-8") as f:
+        for p in f.read().split():
+            out[re.sub(r"\d", "", p)] = [int(x or 0) for x in re.split(r"[^\d]", p)]
+    return out
+
+
+@functools.lru_cache(maxsize=4096)
+def hyphenate(word):
+    """Stellen, an denen ein Wort getrennt werden darf. Mindestens drei Buchstaben bleiben auf jeder Seite stehen."""
+    patterns, w = hyphen_patterns(), "." + word.lower() + "."
+    marks = [0] * (len(w) + 1)
+    for i in range(len(w)):
+        for j in range(i + 1, min(len(w), i + 16) + 1):
+            for k, n in enumerate(patterns.get(w[i:j], ())):
+                marks[i + k] = max(marks[i + k], n)
+    return [i for i in range(3, len(word) - 2) if marks[i + 1] % 2]
+
+
+def hyphens(body):
+    words = body.get("words")
+    if not isinstance(words, list) or len(words) > 300:
+        raise Fail("Diese Wörter lassen sich nicht trennen.")
+    return {w: hyphenate(w) for w in words if isinstance(w, str) and re.fullmatch(r"[^\W\d_]{6,60}", w)}
+
+
 # ---------- Kategorien und Nährwerte ----------
 RICH = {"running": False, "total": 0, "done": 0, "failed": 0, "error": ""}
 RICH_LOCK = threading.Lock()
@@ -1178,6 +1208,8 @@ addEventListener("fetch", (e) => {{
             return self.reply(import_recipe(body))
         if path == "api/enrich":
             return self.reply(enrich(body))
+        if path == "api/hyphens":
+            return self.reply(hyphens(body))
         if path == "api/alternatives":
             return self.reply(alternatives(body))
         if path == "api/timer":

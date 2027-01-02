@@ -143,6 +143,7 @@
     timer: (body) => post("api/timer", body),
     notifiers: () => call("api/notifiers"),
     lists: () => call("api/lists"),
+    hyphens: (words) => post("api/hyphens", { words }),
     send: (list, items) => post("api/send", { list, items }),
   };
 })();

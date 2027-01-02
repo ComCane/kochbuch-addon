@@ -1,5 +1,10 @@
 # Änderungen
 
+## 1.20.0
+- Rezepte: Neben den Kategorien lässt sich zwischen zwei Rezepten nebeneinander und einem pro Zeile wechseln. Jedes Gerät merkt sich seine Ansicht
+- Rezepte: Auch auf schmaleren Handys passen jetzt zwei Rezepte nebeneinander
+- Zu lange Wörter werden nach deutscher Rechtschreibung mit Bindestrich getrennt, zum Beispiel „Schmorkohl-pfanne“
+
 ## 1.19.1
 - Kochansicht: Steht eine Zutat mehrfach im Rezept, zum Beispiel im Teig und in der Soße, zeigt jeder Schritt nur noch die passende
 - Kochansicht: Zutaten mit Zusatz wie „Paprikapulver, edelsüß“ oder „Frischkäse light“ werden jetzt auch erkannt
