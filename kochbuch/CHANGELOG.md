@@ -1,5 +1,10 @@
 # Änderungen
 
+## 1.19.0
+- Hinweise liegen auf dem Handy jetzt genau über der unteren Leiste und verdecken nichts anderes mehr. Antippen schließt sie
+- Neues Rezept: Während ein Rezept gelesen wird, zeigt das Fenster einen dampfenden Topf und einen Knopf zum Abbrechen
+- Neues Rezept: ein Knopf „Aus Bild“ für Kamera und Galerie, „Von Hand“ entfällt
+
 ## 1.18.1
 - Direktstart: Das Symbol springt beim Start nicht mehr
 
