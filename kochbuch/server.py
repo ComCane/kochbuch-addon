@@ -63,9 +63,10 @@ def write_doc(op, path, data):
     with LOCK, DB:
         row = DB.execute("SELECT data FROM docs WHERE path=?", (path,)).fetchone()
         if op == "update":
-            if not row or row[0] is None:
+            old = json.loads(row[0]) if row and row[0] is not None else None
+            if old is None and not path.startswith("shop/"):  # Einkaufslisten entstehen mit dem ersten Haken, auch wenn zwei gleichzeitig tippen
                 raise Fail("Eintrag gibt es nicht mehr", code="invalid_argument")
-            data = merge(json.loads(row[0]), data)
+            data = merge(old or {}, data)
         rev = DB.execute("SELECT COALESCE(MAX(rev),0)+1 FROM docs").fetchone()[0]
         text = None if op == "delete" else json.dumps(data, ensure_ascii=False)
         DB.execute("INSERT INTO docs VALUES (?,?,?) ON CONFLICT(path) DO UPDATE SET data=excluded.data, rev=excluded.rev", (path, text, rev))
@@ -955,7 +956,7 @@ def notifiers(user=None):
     """Handys mit der Home-Assistant-App. Pro Person zählt nur das Handy, das sie gerade benutzt."""
     services = next((d["services"] for d in ha("/services") if d.get("domain") == "notify"), {})
     phones = [{"id": k, "name": k.removeprefix("mobile_app_").replace("_", " ").title(), "person": ""} for k in sorted(services) if k.startswith("mobile_app_")]
-    known, me, people = {p["id"]: p for p in phones}, {"id": "", "name": ""}, []
+    known, me, people = {p["id"]: p for p in phones}, {"id": "", "name": "", "user": user or ""}, []
     try:
         states = {e["entity_id"]: e for e in ha("/states")}
     except Fail:
@@ -973,7 +974,7 @@ def notifiers(user=None):
             if a.get("user_id"):  # für diese Personen lässt sich der Wochenplan getrennt führen
                 people.append({"id": str(a["user_id"]), "name": name})
         if user and a.get("user_id") == user:
-            me = {"id": phone, "name": name}
+            me = {"id": phone, "name": name, "user": user}
     return {"phones": phones, "me": me, "people": sorted(people, key=lambda p: p["name"].lower())}
 
 

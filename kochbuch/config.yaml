@@ -1,6 +1,6 @@
 name: "WhatsToCook"
 description: "Rezepte per Link, Foto oder Text, Wochenplan und Einkaufsliste"
-version: "1.21.0"
+version: "1.22.0"
 slug: "kochbuch"
 url: "https://github.com/ComCane/kochbuch-addon"
 arch:

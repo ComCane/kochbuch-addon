@@ -1,5 +1,12 @@
 # Änderungen
 
+## 1.22.0
+- Wochenplan: Zur Wahl stehen nur noch „Beide“ und die eigene Ansicht. „Beide“ zeigt nur, was für alle geplant ist, und Pläne der anderen Person tauchen nicht mehr auf
+- Einkauf: Eigene Gerichte haben eine eigene Liste, die sich getrennt abhaken und senden lässt
+- „Leere Tage füllen“ lässt in der gemeinsamen Ansicht Tage aus, an denen jemand etwas Eigenes geplant hat
+- Wischen klappt auch, wenn der Finger auf einem Eingabefeld beginnt
+- Behoben: Wer in einer neuen Einkaufsliste schnell hintereinander etwas abhakte und eintrug, verlor manchmal eine der beiden Änderungen
+
 ## 1.21.0
 - Wochenplan für alle oder einzelne Personen: Unten in der Woche lässt sich zwischen „Beide“ und den Personen aus Home Assistant wechseln. Die Ansicht einer Person zeigt alles, was sie isst, also Gemeinsames und Eigenes
 - Gerichte nur für eine Person tragen ein kleines Zeichen mit ihrem Anfangsbuchstaben. Für wen ein Gericht ist, lässt sich beim Eintragen und Ändern wählen
