@@ -1,5 +1,8 @@
 # Änderungen
 
+## 1.22.1
+- Wochenplan und Einkauf: Der Knopf für die eigene Ansicht heißt jetzt „Ich“ statt dem eigenen Namen
+
 ## 1.22.0
 - Wochenplan: Zur Wahl stehen nur noch „Beide“ und die eigene Ansicht. „Beide“ zeigt nur, was für alle geplant ist, und Pläne der anderen Person tauchen nicht mehr auf
 - Einkauf: Eigene Gerichte haben eine eigene Liste, die sich getrennt abhaken und senden lässt
